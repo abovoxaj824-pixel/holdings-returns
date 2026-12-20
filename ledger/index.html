@@ -1017,7 +1017,6 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
     $("refresh").textContent = "刷新";
     $("freshness").dataset.failed = String(failed);
     render();
-    resolveStarts();
     refreshEtfNavs();
     if (tab === "returns") loadReturns(true);
     if (tab === "dca") loadDcaData();
@@ -1032,12 +1031,7 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
     }
     const value = shares * q.price;
     const dayPnl = Number.isFinite(q.dayChange) ? shares * q.dayChange : null;
-    if (isStartMode(h)) {
-      if (!hasStartPrice(h)) return { quote: q, value, pnl: null, rate: null, dayPnl, dayPct: q.dayPct, base: null, start: true };
-      const base = shares * Number(h.startPrice);
-      const pnl = value - base;
-      return { quote: q, value, pnl, rate: base > 0 ? pnl / base : null, dayPnl, dayPct: q.dayPct, base, start: true };
-    }
+    // 盈亏一律按保存的成本算（成本 = 持有金额 − 填写的持有收益）。初始持仓日期只作标注，不参与计算
     const pnl = value - cost;
     return { quote: q, value, pnl, rate: cost > 0 ? pnl / cost : null, dayPnl, dayPct: q.dayPct, base: cost };
   }
@@ -1114,19 +1108,8 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
       }
       const navLine = h.type === "etf" && q && q.ok && q.nav > 0
         ? `<small>单位净值 ${priceText(q.nav, "etf")} · 净值日期 ${esc(q.navDate)}</small>` : "";
-      let baseLine;
-      if (isStartMode(h)) {
-        if (hasStartPrice(h)) {
-          const used = h.startPriceDate === h.startDate ? "" : "（" + mdDate(h.startDate) + " 无" + priceWord(h.type) + "）";
-          baseLine = h.startPriceDate === h.startDate
-            ? "起始 " + h.startDate + " · 起始" + priceWord(h.type) + " " + priceText(Number(h.startPrice), h.type)
-            : "起始 " + h.startDate + " · 按 " + h.startPriceDate + " " + priceWord(h.type) + " " + priceText(Number(h.startPrice), h.type);
-        } else {
-          baseLine = "起始 " + h.startDate + " · " + (h.startError || "正在取起始" + priceWord(h.type));
-        }
-      } else {
-        baseLine = "成本 " + money(h.cost);
-      }
+      let baseLine = "成本 " + money(h.cost);
+      if (isStartMode(h)) baseLine += " · 起始 " + h.startDate;
       return `<button type="button" class="item" data-id="${esc(h.id)}">
         <div class="left">
           <b>${esc(h.name || h.code)}</b>
@@ -1296,8 +1279,7 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
     const el = $("formNote");
     if (!el) return;
     const fund = $("type").value === "fund";
-    el.textContent = "金额与收益对应同一" + (fund ? "净值" : "价格") + "日。总成本 = 持有金额 − 持有收益。填了初始持仓日期，就从那天的" +
-      (fund ? "净值" : "价格") + "开始算收益；那天不是交易日时，用之前最近一个交易日。不填日期则按总成本算收益。";
+    el.textContent = "总成本 = 持有金额 − 持有收益。盈亏按填写的持有收益和总成本计算：盈亏 = 当前市值 − 总成本。初始持仓日期只作标注，不参与计算。";
   }
 
   function refreshQuoteBox() {
@@ -1395,7 +1377,6 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
     }
     box.innerHTML = (lines.length ? lines.join("<br>") + "<br>" : "") + "正在计算…";
     const q = await quoteForDraft(type, code);
-    const start = date ? await startPriceOn({ type, code }, date) : null;
     if (seq !== previewSeq || !$("startPreview")) return;
     if (!q) {
       lines.push("还没有取到当前" + priceWord(type) + "，算不出份额。");
@@ -1404,17 +1385,7 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
     }
     const shares = amount / q.price;
     lines.push(`当前${priceWord(type)} ${priceText(q.price, type)} · 份额约 ${shares.toLocaleString("zh-CN", { maximumFractionDigits: 2 })}`);
-    if (date) {
-      if (!(start && start.price > 0)) {
-        lines.push(start && start.none ? esc(start.none) : "暂时取不到 " + esc(date) + " 的历史" + priceWord(type) + "，保存后可点刷新重试。");
-      } else {
-        const base = shares * start.price;
-        const pnl = amount - base;
-        const usedNote = start.date === date ? "" : "（" + mdDate(date) + " 无" + priceWord(type) + "，用之前最近一个交易日）";
-        lines.push(`起始按 ${esc(start.date)} ${priceWord(type)} ${priceText(start.price, type)}${esc(usedNote)} · 起始市值 ${money(base)}`);
-        lines.push(`<b class="${tone(pnl)}">从起始日到现在 ${signed(pnl)}　${pct(base > 0 ? pnl / base : null)}</b>`);
-      }
-    }
+    if (date) lines.push("起始 " + esc(date) + "（只作标注，盈亏按填写的持有收益和总成本计算）");
     box.innerHTML = lines.join("<br>");
   }
 
@@ -1453,13 +1424,13 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
     }
     const name = draft.name || (q && q.name) || (previous && previous.name) || draft.code;
     const record = { id: editingId || uid(), type: draft.type, code: draft.code, name, shares, cost };
+    // 初始持仓日期只保存、只显示，不再去取起始日的价格
     if (startDate) {
       record.startDate = startDate;
-      if (previous && isStartMode(previous) && previous.startDate === startDate && sameAsset && hasStartPrice(previous)) {
+      if (previous && sameAsset && hasStartPrice(previous)) {
         record.startPrice = previous.startPrice;
         record.startPriceDate = previous.startPriceDate;
       }
-      await resolveStart(record);
     }
     if (editingId) holdings = holdings.map((h) => h.id === editingId ? record : h);
     else holdings.push(record);
@@ -1830,12 +1801,8 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
     return found;
   }
 
-  // 起点：有初始持仓日期的，用起始日的价格；只有成本的，按 成本 ÷ 份额 当作成本单价，不知道买入日，从有记录以来算
+  // 起点一律按成本：成本 ÷ 份额 当作成本单价，不知道买入日，从有记录以来算。初始持仓日期只作标注
   function basisOf(h) {
-    if (isStartMode(h)) {
-      if (!hasStartPrice(h)) return null;
-      return { unit: Number(h.startPrice), date: h.startPriceDate, chosen: h.startDate, kind: "start" };
-    }
     const shares = Number(h.shares);
     const cost = Number(h.cost);
     if (!(shares > 0) || !(cost > 0)) return null;
@@ -1848,7 +1815,7 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
     for (const h of holdings) {
       const basis = basisOf(h);
       if (!basis) {
-        excluded.push({ h, reason: isStartMode(h) ? (h.startError || "起始价格还没取到") : "成本为 0，算不出收益率" });
+        excluded.push({ h, reason: "成本为 0，算不出收益率" });
         continue;
       }
       const s = await seriesFor(h);
@@ -1867,13 +1834,14 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 
   function curvePoints(items) {
     if (!items.length) return [];
-    const startDates = items.filter((it) => it.basis.kind === "start").map((it) => it.basis.date);
+    // 有初始持仓日期的持仓：「全部」从这些日期里最早的那天开始画；日期只决定从哪天开始画，盈亏仍按成本
+    const startDates = items.map((it) => String(it.h.startDate || "")).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort();
     let from;
-    if (startDates.length) from = startDates.sort()[0];
+    if (startDates.length) from = startDates[0];
     else from = items.map((it) => it.rows[0].date).sort()[0];
     const dates = new Set();
     for (const it of items) for (const r of it.rows) if (r.date >= from) dates.add(r.date);
-    for (const d of startDates) dates.add(d);
+    if (startDates.length) dates.add(from);
     const sorted = [...dates].sort();
     const points = [];
     for (const date of sorted) {
@@ -1903,7 +1871,7 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
     const out = new Map();
     const shares = it.shares;
     const b = it.basis;
-    // 有初始持仓日期：从起始日算。只有成本：不知道买入日，若别的持仓有初始日期，就从曲线起点（最早的初始日期）按当时价格算
+    // 不知道买入日：windowStart 只在旧的起始日逻辑下有值，现在总是空
     const anchor = b.kind === "start" ? b.date : (windowStart || null);
     const anchorPrice = b.kind === "start" ? b.unit : (anchor ? (priceAt(it.rows, anchor) || {}).price : null);
     const rows = anchor ? it.rows.filter((r) => r.date > anchor) : it.rows.slice();
@@ -2172,13 +2140,7 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
       </div>`).join("");
     }
 
-    const costOnly = items.filter((it) => it.basis.kind === "cost");
-    const started = items.filter((it) => it.basis.kind === "start");
-    if (started.length) notes.push(started.length + " 只按初始持仓日期起算：" + started.map((it) => (it.h.name || it.h.code) + "（" + it.basis.chosen + "）").join("、") + "。");
-    if (costOnly.length) notes.push(costOnly.length + " 只没有初始持仓日期，不知道买入日：累计收益按成本算（收益 = 当前份额 × 价格 − 成本）。" +
-      (windowStartOf(items) ? "各周期收益里，这部分从曲线起点 " + windowStartOf(items) + " 的价格算涨跌。" : "各周期收益从最早一条历史记录算起，最早一个周期按成本起算。") +
-      "如果中途买卖过，这部分只是估算。");
-    if (started.length && costOnly.length) notes.push("曲线从最早的初始持仓日期开始；更早已持有、但只有成本的持仓，从曲线起点按当时价格计入。");
+    if (items.length) notes.push("累计收益按成本算（收益 = 当前份额 × 价格 − 成本）。初始持仓日期只作标注，不参与计算。各周期收益从最早一条历史记录算起，最早一个周期按成本起算。如果中途买卖过，只是估算。");
     for (const e of excluded) notes.push((e.h.name || e.h.code) + " 未计入：" + e.reason + "。");
     notes.push("股票和场内基金按每日收盘价，场外基金按单位净值；分红、拆分未单独计入。" + (period === "week" ? "每周按周一开始算。" : ""));
     $("returnsNote").innerHTML = notes.map((n) => `<div>${esc(n)}</div>`).join("");
