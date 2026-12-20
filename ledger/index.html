@@ -1,0 +1,2434 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Ledger">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="format-detection" content="telephone=no">
+  <title>Ledger</title>
+    <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAHRElEQVR42u3d6W9UVRiAcf4YBSSogH5AxCUaoxBQQIyCIiIRtUSLEjUCigtqIiqbCtqimGA0bAqIptTWoBSDFKOxHUuX6V6hpdONTjfLa+/VNimldebu973Pk5zvM2d+Hu8cXzvjxvmYkLrGRSk+boCDmMANZAI2kAnYYCaFqPlYSA1sPgpSgZrtJzWw2XJSg5qtJjWo2WJSg5qtJTWo2VJSg5qtJFWo2UZSA5otJDWo2TpShZptIzWg2TJSg5qtIlWo2SZSA5otIlWo2R5SA5qtIVWo2RYCNFEQQbMlpAo120GAJgI0kcug2QpShZptIEATAZoI0ESApuB04VShtBw8JK2HD0vnb78DmsJZYv8Bid//gBRdMX7YqnxkmbTl5ACawtPZje+MgDxsXTlBzn+6C9AU7HobGqT22dVjYx5cEydJe/4PgKZg1nn6tMQXLU4N83+r+skM509pPgqyW+s3R+TMrbelhdlYxZOvke54HNAUnJqysqVowlVpYx5cHT8dBzT5X38yKQ2vbbAMeQj08QJAk78ZjwnVGSttY45NmSY91dWAJv/qKCiQ8vkLbGM2Vk3mKr4Ukn8l9u2XP6fPcARzbOp10nHiZ0CTP53b9r4jkAcfNRJ79rjyOgFNY9aXSEj9mrWOYS6bNVva8/Jce72AplFLFsekatlyxzBXPbpckrGYq68Z0HTZ2r/Pk7K7ZjuGuX7NuoHTvsX11w1oGlHz7t0Dz7lTHcNsPH97FaBpWP87KZfGKpk+w7wZ8TJAk1lak3IprPL590pHwQnP3wegydKk3JhTdBkrHR86AjSllNVJudFWw+sbpL+ry7f3A+gIZ3dS7tKB/absbN/fE6AjmFOTcoPLOOGNkz4IATpiOTUpN7jiix4ceAb/NTDvD9ARyslJOWMZtyLG7UiQAnREcnJSzljGfXUQA3QEcnpSrnn354F9r4BWXNgm5QBNo9ZTW2tOt4VpUg7QNGo1q54J3aQcoOnyz8xbtoZyUg7QNKLWQ4dDOykHaBpWsqhISm+/I7STcoCmofo7O6XqsRWhnpQDNA3115tvhX5SDtBk1vzFlyom5QBNcuHkSfMLnIZJOUBHvN7GRnPazSrm0jtnBWpSDtARr37tOuuPGeMnSuu336nbE0CHtKbsnbaemxs/+FDlvgA6hLXn50vx1ddan2Ne/ZzavQF0yOqurJTyu+dZxlyxYKE5uARoCkR2ho6MP2HbfuxH1fsD6BBld+jo/K7P1O8RoEOS3aGj+vWvRGKfAB2C7A4dVS5Zav7fK4Am37M7dFQy82bpLDwdmf0CdMCzO3SU2LsvUvsF6ABnd+jo7NsbI7dngA5odoeOqp/IkP6eHkCT/zkxdNRVUhLJvQN0AGPoCNBqYugI0Gpi6AjQamLoCNCqYugI0Gpi6AjQamLoCNBqYugI0Gpi6AjQqmLoCNBqYugI0LbrqamVlq++lsbt26UpK0vacnPNf+17HUNHgLbVxd5eObd5i5TccOPI3wyZM1fObdosyT+KPHktDB0B2lZdpaUp/chk8aTJUvN0prQcPOTqqc3QEaAt13Y0V8pmz0n/l55cOrUZOgK0dTwfZ5mnrh1ATp7aDB0B2lJ9A8+oTv4unxOnNkNHgLZ2e/DLKYkvfshxzHZPbYaOAJ12iT17pWTGTFcxWzm1GToCdNpXcsZ/ZPAScqqnNkNHgHblSs6vU5uhI0C7fiXn5anN0BGgPbuSC/Ji6CgioN26kgvSYugoIqC9uJLzezF0FBHQTl/JnbnpFmnZf0Daco5K3fMvSGza9b5jZugoAqDduJIzbg8u/V2+7rJyadyxQyoW3ucPaIaO9IN240qu/qWXpa+5efR/gPr7fTm1GTpSDtrpKzljKKhp5ydpvQavTm2GjpSDdvpKrnzuPdKel2/9scfFU5uhI8Wg3biSq3kqU7or4o69RidPbYaOFIN240ru7LvvmaerK19WHTi1GTpSCtqtKzmvsnJqM3SkELRXV3KevZ8UT+2GDW/Ixb4+1GkC7ceVnJf9e2p/JFUrHpfyeQskvmixNKx/deCZ+RjatIEOwpUcAVrllRwBWu2VHAE6pXrq6qRy6bLQXMkRoMfM+NYf1is5AvSwOgpOqLiSI0CbGX8gUduVHEUYtN3HDa7kKFigX1zLlRzpAW3cO3MlR2pAJ2MxiU2ZxpUc6QBtfjHctJkrOdID2sgYzOFKjtSANjLmniuXPDxslsP8O3Bbt8nfra18ChQu0IN1V1RIZ2Gh+XxtzEQThRo0EaCJAE2AJgo7ZiO2gQBNBGgiQBMBmgBNBGgiQBO5CRrUpAozoAnQRIAm8gg0qEkVZkAToImCDBrUpAozoEkdaFCTKsyAJnWgQU2qMIOa1GEGNKkDDWpShRnUpA4zoEkdaFCTKsygJnWYQU3qMIOa1GEGNanDDGpShxnYpA4yqEklZmCTOsigJpWYgU3qIAObVEIGN6lEDHAAE+jBarF/AJJ1S/+yXNLSAAAAAElFTkSuQmCC">
+    <style>
+:root {
+  color-scheme: light;
+  --ink: #171717;
+  --sub: #6b6b6b;
+  --line: #ececec;
+  --bg: #fff;
+  --soft: #f5f5f5;
+  --pos: #d42426;
+  --neg: #0b8a62;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+body {
+  font: 16px/1.45 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
+  font-variant-numeric: tabular-nums;
+  max-width: 430px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  padding: calc(10px + var(--safe-top)) 18px calc(96px + var(--safe-bottom));
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+button { border: 0; background: none; cursor: pointer; }
+button:active { opacity: 0.55; }
+
+#splash {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  transition: opacity 0.28s ease;
+}
+#splash.hide { opacity: 0; pointer-events: none; }
+  .splash-inner { display: flex; flex-direction: column; align-items: center; }
+  .splash-name { margin: 14px 0 0; font-size: 22px; font-weight: 650; letter-spacing: 0.04em; color: #171717; }
+  @keyframes splashOut {
+    to { opacity: 0; visibility: hidden; pointer-events: none; }
+  }
+  #splash { animation: splashOut 0.3s ease 1s forwards; }
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+}
+header strong { font-size: 22px; font-weight: 650; }
+.header-actions { display: flex; gap: 14px; }
+
+.ghost {
+  color: var(--sub);
+  padding: 8px 0;
+  font-size: 15px;
+}
+.solid {
+  background: var(--ink);
+  color: #fff;
+  border-radius: 22px;
+  padding: 11px 18px;
+  font-weight: 600;
+}
+
+.label, .meta, .sub { color: var(--sub); }
+.label { margin: 10px 0 0; font-size: 13px; }
+h1 {
+  margin: 2px 0 4px;
+  font-size: 36px;
+  letter-spacing: -0.8px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.pnl { margin: 0; font-size: 18px; font-weight: 600; }
+.meta { margin: 8px 0 0; font-size: 12px; }
+.pos { color: var(--pos); }
+.neg { color: var(--neg); }
+.item small.pos, .split small.pos, .prow small.pos, .plan small.pos, .prow b.pos, .plan b.pos { color: var(--pos); }
+.item small.neg, .split small.neg, .prow small.neg, .plan small.neg, .prow b.neg, .plan b.neg { color: var(--neg); }
+
+.banner {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  background: var(--soft);
+  border-radius: 12px;
+  color: var(--sub);
+  font-size: 13px;
+}
+
+.item {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.item .left, .item .right { min-width: 0; }
+.item .right { text-align: right; flex-shrink: 0; }
+.item b { display: block; font-size: 16px; font-weight: 600; overflow-wrap: anywhere; }
+.item small { display: block; margin-top: 3px; color: var(--sub); font-size: 12px; }
+.item .right b { font-size: 17px; }
+.item .right small { font-size: 13px; }
+.item .fail { color: var(--pos); }
+.split {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.split div {
+  flex: 1;
+  background: var(--soft);
+  border-radius: 14px;
+  padding: 10px 12px;
+}
+.split small { display: block; color: var(--sub); font-size: 12px; }
+.split b { display: block; margin-top: 3px; font-size: 15px; }
+.menu-item {
+  width: 100%;
+  text-align: left;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  font-size: 16px;
+}
+.menu-item small { display: block; margin-top: 3px; color: var(--sub); font-size: 12px; }
+.sorts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.sorts button {
+  min-height: 42px;
+  border-radius: 12px;
+  background: var(--soft);
+}
+.sorts .sel { background: var(--ink); color: #fff; }
+
+.empty {
+  padding: 72px 8px 24px;
+  text-align: center;
+  color: var(--sub);
+}
+.empty p { margin: 0 0 18px; }
+.empty-actions { display: flex; justify-content: center; gap: 10px; }
+.empty .ghost {
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 11px 18px;
+  color: var(--ink);
+}
+
+nav {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: min(100%, 430px);
+  display: flex;
+  gap: 10px;
+  padding: 10px 18px calc(12px + var(--safe-bottom));
+  background: rgba(255,255,255,0.94);
+  border-top: 1px solid var(--line);
+}
+nav button {
+  flex: 1;
+  min-height: 52px;
+  border-radius: 14px;
+  color: #8a8a8a;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+nav button svg { width: 24px; height: 24px; }
+nav button.sel { color: var(--ink); }
+.view[hidden] { display: none; }
+.section-title { margin: 18px 0 6px; font-size: 15px; font-weight: 650; }
+.curve { margin-top: 12px; }
+.curve svg { display: block; width: 100%; height: auto; }
+.curve-foot { display: flex; justify-content: space-between; color: var(--sub); font-size: 11px; margin-top: 2px; }
+.ranges { display: flex; gap: 6px; margin-top: 10px; }
+.ranges button { flex: 1; min-height: 32px; border-radius: 10px; background: var(--soft); font-size: 13px; }
+.ranges .sel { background: var(--ink); color: #fff; }
+.period-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 6px; }
+.period-tabs button { min-height: 38px; border-radius: 10px; background: var(--soft); font-size: 14px; }
+.period-tabs .sel { background: var(--ink); color: #fff; }
+.prow { display: flex; justify-content: space-between; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.prow .r { text-align: right; }
+.prow b { font-weight: 600; }
+.prow small { display: block; color: var(--sub); font-size: 12px; margin-top: 2px; }
+.prow .r b { font-size: 16px; }
+.note { margin: 10px 0 0; color: var(--sub); font-size: 12px; line-height: 1.6; }
+.sub-list { margin: 4px 0 0; }
+.sub-list div { display: flex; justify-content: space-between; font-size: 13px; padding: 5px 0; color: var(--sub); }
+.add-wide { width: 100%; margin-top: 16px; min-height: 46px; border-radius: 23px; background: var(--soft); font-weight: 600; }
+.plan { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.plan-head { display: flex; justify-content: space-between; gap: 10px; }
+.plan-head b { font-weight: 600; }
+.plan small { display: block; color: var(--sub); font-size: 12px; margin-top: 3px; }
+.plan .r { text-align: right; flex-shrink: 0; }
+.plan-actions { display: flex; gap: 14px; margin-top: 8px; }
+.plan-actions button { color: var(--ink); font-size: 14px; padding: 4px 0; }
+.plan-actions .ghost { color: var(--sub); }
+.recs { margin-top: 6px; }
+.recs div { display: flex; justify-content: space-between; font-size: 13px; padding: 4px 0; color: var(--sub); }
+.view-switch { display: flex; gap: 6px; margin-top: 10px; }
+.view-switch button { min-height: 30px; padding: 0 14px; border-radius: 15px; border: 1px solid var(--line); font-size: 13px; color: var(--sub); }
+.view-switch .sel { background: var(--ink); border-color: var(--ink); color: #fff; }
+.cal-month { margin-top: 12px; }
+.cal-title { font-size: 14px; font-weight: 650; margin: 0 0 6px; }
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.cal .wd { text-align: center; color: var(--sub); font-size: 11px; padding-bottom: 2px; }
+.cell { border-radius: 8px; background: var(--soft); min-height: 50px; padding: 4px 2px; text-align: center; overflow: hidden; }
+.cell .d { display: block; font-size: 11px; color: var(--sub); }
+.cell .a { display: block; font-size: 10.5px; font-weight: 650; margin-top: 2px; white-space: nowrap; }
+.cell .p { display: block; font-size: 10px; font-weight: 600; }
+.cell.pos { background: #fbe4e4; }
+.cell.neg { background: #dcf1e9; }
+.cell.pos .a, .cell.pos .p { color: var(--pos); }
+.cell.neg .a, .cell.neg .p { color: var(--neg); }
+.cell.none .a { color: #9a9a9a; font-weight: 500; }
+.cell.blank { background: none; }
+.grid-cells { display: grid; gap: 6px; margin-top: 10px; }
+.grid-cells.week { grid-template-columns: repeat(3, 1fr); }
+.grid-cells.month { grid-template-columns: repeat(4, 1fr); }
+.grid-cells.year { grid-template-columns: repeat(3, 1fr); }
+.grid-cells .cell { min-height: 62px; padding: 6px 3px; }
+.grid-cells .cell .a { font-size: 12px; }
+.grid-cells .cell .p { font-size: 11px; }
+.grid-year { margin-top: 12px; }
+
+dialog {
+  margin: auto auto 0;
+  width: min(100%, 430px);
+  max-width: 100%;
+  max-height: 92dvh;
+  border: 0;
+  border-radius: 20px 20px 0 0;
+  padding: 16px 18px calc(20px + var(--safe-bottom));
+  background: #fff;
+  color: inherit;
+}
+dialog::backdrop { background: #0006; }
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+label { display: block; margin: 12px 0 6px; color: var(--sub); font-size: 13px; }
+input, select, textarea {
+  width: 100%;
+  min-height: 46px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--soft);
+  padding: 12px;
+}
+textarea { min-height: 140px; resize: vertical; }
+.row { display: flex; gap: 8px; }
+.row > * { flex: 1; }
+form .solid { width: 100%; margin-top: 16px; min-height: 48px; }
+.hint { margin: 10px 0 0; color: var(--sub); font-size: 13px; line-height: 1.6; }
+.error { min-height: 1.2em; margin: 8px 0 0; color: var(--pos); font-size: 13px; }
+.file {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--soft);
+  text-align: center;
+}
+details { margin-top: 14px; }
+summary { color: var(--sub); font-size: 13px; }
+pre {
+  white-space: pre-wrap;
+  background: var(--soft);
+  border-radius: 12px;
+  padding: 10px;
+  font-size: 12px;
+  line-height: 1.55;
+}
+.danger { width: 100%; margin-top: 10px; color: var(--pos); padding: 10px; }
+.modes { display: flex; gap: 8px; margin-top: 14px; }
+.modes button { flex: 1; min-height: 42px; border-radius: 12px; background: var(--soft); font-size: 15px; }
+.modes .sel { background: var(--ink); color: #fff; }
+.preview { margin: 12px 0 0; padding: 10px 12px; background: var(--soft); border-radius: 12px; font-size: 13px; line-height: 1.7; }
+.preview b { font-weight: 600; }
+input[type="date"] { -webkit-appearance: none; appearance: none; }
+input[type="date"]::-webkit-date-and-time-value { text-align: left; }
+
+</style>
+</head>
+<body>
+  <div id="splash" aria-hidden="true">
+    <div class="splash-inner">
+      <svg viewBox="0 0 120 80" width="92" height="62">
+        <polyline points="8,62 32,48 52,54 78,28 112,14" fill="none" stroke="#d42426" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <p class="splash-name">Ledger</p>
+    </div>
+  </div>
+
+  <header>
+    <strong id="pageTitle">持仓</strong>
+    <div class="header-actions">
+      <button type="button" id="addBtn" class="ghost">添加</button>
+      <button type="button" id="refresh" class="ghost" aria-label="刷新行情">刷新</button>
+      <button type="button" id="menuBtn" class="ghost" aria-label="更多">更多</button>
+    </div>
+  </header>
+
+  <main>
+  <div id="viewHoldings" class="view">
+    <section id="summary" hidden>
+      <p class="label">总市值</p>
+      <h1 id="totalValue">—</h1>
+      <p id="totalPnl" class="pnl">—</p>
+      <p id="todayPnl" class="meta"></p>
+      <div id="splitTotals" hidden></div>
+      <p id="freshness" class="meta"></p>
+    </section>
+
+    <p id="banner" class="banner" hidden></p>
+    <div id="list"></div>
+
+    <section id="empty" class="empty">
+      <p>还没有持仓</p>
+      <div class="empty-actions">
+        <button type="button" id="emptyAdd" class="solid">添加</button>
+        <button type="button" id="emptyImport" class="ghost">导入</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="viewReturns" class="view" hidden>
+    <section id="retSummary">
+      <p class="label" id="retLabel">累计收益</p>
+      <h1 id="retValue">—</h1>
+      <p id="retPnl" class="pnl">—</p>
+      <div class="curve" id="curve"></div>
+      <div class="ranges" id="ranges">
+        <button type="button" data-range="1m">近1月</button>
+        <button type="button" data-range="3m">近3月</button>
+        <button type="button" data-range="1y">近1年</button>
+        <button type="button" data-range="all" class="sel">全部</button>
+      </div>
+    </section>
+    <p class="section-title">收益情况</p>
+    <div class="period-tabs" id="periodTabs">
+      <button type="button" data-period="day" class="sel">每日</button>
+      <button type="button" data-period="week">每周</button>
+      <button type="button" data-period="month">每月</button>
+      <button type="button" data-period="year">每年</button>
+    </div>
+    <div class="view-switch" id="viewSwitch">
+      <button type="button" data-view="list" class="sel">列表</button>
+      <button type="button" data-view="grid">格子</button>
+    </div>
+    <div id="periodList"></div>
+    <div id="periodGrid" hidden></div>
+    <div id="returnsNote" class="note"></div>
+  </div>
+
+  <div id="viewDca" class="view" hidden>
+    <section id="dcaSummary" hidden>
+      <p class="label">定投累计投入</p>
+      <h1 id="dcaInvested">—</h1>
+      <p id="dcaPnl" class="pnl">—</p>
+      <p id="dcaValue" class="meta"></p>
+    </section>
+    <div id="dcaList"></div>
+    <section id="dcaEmpty" class="empty">
+      <p>还没有定投计划</p>
+      <div class="empty-actions">
+        <button type="button" id="dcaEmptyAdd" class="solid">添加定投计划</button>
+      </div>
+    </section>
+    <button type="button" class="add-wide" id="dcaAdd">添加定投计划</button>
+    <p class="note">定投只做记录，不会自动扣款。每次定投后点「记一笔」，按当天的价格或净值估算份额。</p>
+  </div>
+  </main>
+
+  <nav id="tabs">
+    <button type="button" data-tab="holdings" class="sel">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3,17 9,11 13,14 21,6"/><polyline points="15,6 21,6 21,12"/></svg>
+      <span>持仓</span>
+    </button>
+    <button type="button" data-tab="returns">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>
+      <span>收益</span>
+    </button>
+    <button type="button" data-tab="dca">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M12 13v5"/><path d="M9.5 15.5 12 18l2.5-2.5"/></svg>
+      <span>定投</span>
+    </button>
+  </nav>
+
+  <dialog id="sheet">
+    <div class="sheet-head">
+      <strong id="sheetTitle"></strong>
+      <button type="button" id="closeSheet" class="ghost" aria-label="关闭">关闭</button>
+    </div>
+    <form id="sheetForm" novalidate></form>
+    <p id="sheetError" class="error" role="alert"></p>
+  </dialog>
+
+  <script>
+(() => {
+  const STORE = "shera.holdings.v1";
+  const QUOTE_STORE = "shera.quotes.v1";
+  const PREF_STORE = "shera.prefs.v1";
+  const TYPE_LABEL = { stock: "股票", etf: "场内基金", fund: "场外基金" };
+  const TYPE_ALIAS = {
+    stock: "stock", 股票: "stock", gp: "stock",
+    etf: "etf", 场内基金: "etf", 场内: "etf", ETF: "etf", lof: "etf", LOF: "etf",
+    fund: "fund", 场外基金: "fund", 基金: "fund", 场外: "fund"
+  };
+  const SORTS = [
+    ["default", "默认"],
+    ["pnl", "盈亏"],
+    ["value", "市值"],
+    ["name", "名称"]
+  ];
+
+  const $ = (id) => document.getElementById(id);
+  const splash = $("splash");
+  const listEl = $("list");
+  const emptyEl = $("empty");
+  const summaryEl = $("summary");
+  const bannerEl = $("banner");
+  const sheet = $("sheet");
+  const form = $("sheetForm");
+  const sheetError = $("sheetError");
+
+  let holdings = loadHoldings();
+  let quotes = loadQuotes();
+  let prefs = loadPrefs();
+  let refreshing = false;
+  let editingId = null;
+  let lastRefreshAt = 0;
+
+  function loadHoldings() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(STORE) || "null");
+      if (raw && Array.isArray(raw.holdings)) return raw.holdings.filter(validHolding);
+    } catch {}
+    return [];
+  }
+
+  function loadQuotes() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(QUOTE_STORE) || "{}");
+      return raw && typeof raw === "object" ? raw : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function loadPrefs() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(PREF_STORE) || "{}");
+      return {
+        masked: !!raw.masked,
+        sort: SORTS.some(([key]) => key === raw.sort) ? raw.sort : "default"
+      };
+    } catch {
+      return { masked: false, sort: "default" };
+    }
+  }
+
+  function saveHoldings() {
+    localStorage.setItem(STORE, JSON.stringify({ version: 1, holdings }));
+  }
+
+  function saveQuotes() {
+    localStorage.setItem(QUOTE_STORE, JSON.stringify(quotes));
+  }
+
+  function savePrefs() {
+    localStorage.setItem(PREF_STORE, JSON.stringify(prefs));
+  }
+
+  function validHolding(h) {
+    return h && TYPE_LABEL[h.type] && /^\d{6}$/.test(h.code) && Number(h.shares) > 0 &&
+      ((Number(h.cost) >= 0 && h.cost !== null && h.cost !== "") || isStartMode(h));
+  }
+
+  function uid() {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  }
+
+  function esc(value) {
+    return String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+  }
+
+  function money(n) {
+    if (!Number.isFinite(n)) return "—";
+    if (prefs.masked) return "••••";
+    return (Math.abs(n) < 0.005 ? 0 : n).toLocaleString("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function signed(n) {
+    if (!Number.isFinite(n)) return "—";
+    if (prefs.masked) return "••••";
+    const v = Math.abs(n) < 0.005 ? 0 : n;
+    return (v > 0 ? "+" : "") + money(v);
+  }
+
+  function pct(n) {
+    if (!Number.isFinite(n)) return "—";
+    const v = Math.abs(n) < 0.00005 ? 0 : n * 100;
+    return (v > 0 ? "+" : "") + v.toFixed(2) + "%";
+  }
+
+  // 百分比着色：按显示出来的两位小数判断，显示为 0.00% 才算零
+  function tonePct(n) {
+    if (!Number.isFinite(n)) return "";
+    const v = Math.round(n * 10000) / 100;
+    return v > 0 ? "pos" : v < 0 ? "neg" : "";
+  }
+
+  function tone(n) {
+    if (!Number.isFinite(n) || Math.abs(n) < 0.005) return "";
+    return n > 0 ? "pos" : "neg";
+  }
+
+  function priceText(n, type) {
+    if (!Number.isFinite(n)) return "—";
+    if (prefs.masked) return "••••";
+    const digits = type === "stock" ? 2 : 4;
+    return n.toLocaleString("zh-CN", { minimumFractionDigits: digits, maximumFractionDigits: 4 });
+  }
+
+  function quoteKey(h) {
+    return h.type + ":" + h.code;
+  }
+
+  function beijingNow() {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Shanghai",
+      year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", second: "2-digit",
+      weekday: "short", hourCycle: "h23"
+    }).formatToParts(new Date());
+    const get = (type) => parts.find((p) => p.type === type).value;
+    return {
+      date: `${get("year")}-${get("month")}-${get("day")}`,
+      time: `${get("hour")}:${get("minute")}:${get("second")}`,
+      weekday: get("weekday"),
+      hm: `${get("hour")}:${get("minute")}`
+    };
+  }
+
+  function marketOpen(now = beijingNow()) {
+    if (["Sat", "Sun"].includes(now.weekday)) return false;
+    return (now.hm >= "09:30" && now.hm <= "11:30") || (now.hm >= "13:00" && now.hm <= "15:00");
+  }
+
+  function exchangeSymbol(code) {
+    if (/^(92|4|8)/.test(code)) return "bj" + code;
+    if (/^(5|6|9)/.test(code)) return "sh" + code;
+    return "sz" + code;
+  }
+
+  function tencentSymbol(h) {
+    return h.type === "fund" ? "s_jj" + h.code : exchangeSymbol(h.code);
+  }
+
+  function kindLabel(kind) {
+    if (kind === "intraday") return "盘中价格";
+    if (kind === "close") return "收盘价";
+    if (kind === "nav") return "日净值";
+    return "行情";
+  }
+
+  function isStartMode(h) {
+    return !!(h && /^\d{4}-\d{2}-\d{2}$/.test(String(h.startDate || "")));
+  }
+
+  function hasStartPrice(h) {
+    return isStartMode(h) && Number(h.startPrice) > 0 && /^\d{4}-\d{2}-\d{2}$/.test(String(h.startPriceDate || ""));
+  }
+
+  function priceWord(type) {
+    return type === "fund" ? "净值" : "价格";
+  }
+
+  function mdDate(d) {
+    return String(d || "").slice(5);
+  }
+
+  function shiftDate(date, days) {
+    const t = Date.UTC(+date.slice(0, 4), +date.slice(5, 7) - 1, +date.slice(8, 10)) + days * 86400000;
+    return new Date(t).toISOString().slice(0, 10);
+  }
+
+  function parseTencentPayload(text) {
+    const out = {};
+    const re = /v_([A-Za-z0-9_]+)="([^"]*)"/g;
+    let match;
+    while ((match = re.exec(text))) out[match[1]] = match[2].split("~");
+    return out;
+  }
+
+  function decodeMaybeGbk(buffer) {
+    const bytes = new Uint8Array(buffer);
+    try {
+      return new TextDecoder("gbk").decode(bytes);
+    } catch {
+      return new TextDecoder("utf-8").decode(bytes);
+    }
+  }
+
+  async function fetchTencent(symbols) {
+    if (!symbols.length) return {};
+    const url = "https://qt.gtimg.cn/q=" + symbols.join(",");
+    try {
+      const res = await fetch(url, { cache: "no-store" });
+      if (!res.ok) throw new Error("tencent http");
+      const parsed = parseTencentPayload(decodeMaybeGbk(await res.arrayBuffer()));
+      if (Object.keys(parsed).length) return parsed;
+    } catch {}
+    return loadTencentScript(symbols);
+  }
+
+  function loadTencentScript(symbols) {
+    return new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      const timer = setTimeout(() => {
+        cleanup();
+        reject(new Error("tencent timeout"));
+      }, 8000);
+      function cleanup() {
+        clearTimeout(timer);
+        script.remove();
+      }
+      script.charset = "gbk";
+      script.src = "https://qt.gtimg.cn/q=" + symbols.join(",") + "&_=" + Date.now();
+      script.onload = () => {
+        const out = {};
+        for (const symbol of symbols) {
+          const value = window["v_" + symbol];
+          if (typeof value === "string" && value) out[symbol] = value.split("~");
+        }
+        cleanup();
+        resolve(out);
+      };
+      script.onerror = () => {
+        cleanup();
+        reject(new Error("tencent script"));
+      };
+      document.head.appendChild(script);
+    });
+  }
+
+  async function fetchIfzq(symbol) {
+    const url = "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=" + symbol + ",day,,,1,qfq";
+    const res = await fetch(url, { cache: "no-store" });
+    if (!res.ok) throw new Error("ifzq http");
+    const data = await res.json();
+    const qt = data && data.data && data.data[symbol] && data.data[symbol].qt && data.data[symbol].qt[symbol];
+    if (!Array.isArray(qt) || qt.length < 31) throw new Error("ifzq empty");
+    return qt;
+  }
+
+  async function fetchFundNav(codes) {
+    if (!codes.length) return {};
+    const url = "https://fundmobapi.eastmoney.com/FundMNewApi/FundMNFInfo?pageIndex=1&pageSize=" +
+      Math.max(codes.length, 1) +
+      "&plat=Android&appType=ttjj&product=EFund&Version=1&deviceid=wap&Fcodes=" + codes.join(",");
+    const res = await fetch(url, { cache: "no-store" });
+    if (!res.ok) throw new Error("eastmoney http");
+    const data = await res.json();
+    const out = {};
+    for (const row of data.Datas || []) out[row.FCODE] = row;
+    return out;
+  }
+
+  function stockQuoteFromFields(fields, now) {
+    const price = Number(fields[3]);
+    const prev = Number(fields[4]);
+    const stamp = String(fields[30] || "");
+    if (!(price > 0) || !/^\d{14}$/.test(stamp)) return null;
+    const date = stamp.slice(0, 4) + "-" + stamp.slice(4, 6) + "-" + stamp.slice(6, 8);
+    const time = stamp.slice(8, 10) + ":" + stamp.slice(10, 12) + ":" + stamp.slice(12, 14);
+    const kind = marketOpen(now) && date === now.date ? "intraday" : "close";
+    const dayChange = prev > 0 ? price - prev : Number(fields[31]);
+    const dayPct = prev > 0 ? price / prev - 1 : Number(fields[32]) / 100;
+    return {
+      ok: true,
+      name: fields[1] || "",
+      price,
+      prev: prev > 0 ? prev : null,
+      dayChange: Number.isFinite(dayChange) ? dayChange : null,
+      dayPct: Number.isFinite(dayPct) ? dayPct : null,
+      date,
+      time,
+      kind,
+      source: "腾讯行情",
+      fetchedAt: Date.now()
+    };
+  }
+
+  function fundQuoteFromTencent(fields) {
+    const nav = Number(fields[3]);
+    const rawDate = String(fields[2] || "");
+    if (!(nav > 0) || !/^\d{8}$/.test(rawDate)) return null;
+    const dayPct = Number(fields[5]);
+    const dayChange = Number(fields[6]);
+    return {
+      ok: true,
+      name: fields[1] || "",
+      price: nav,
+      prev: Number.isFinite(dayChange) ? nav - dayChange : null,
+      dayChange: Number.isFinite(dayChange) ? dayChange : null,
+      dayPct: Number.isFinite(dayPct) ? dayPct / 100 : null,
+      date: rawDate.slice(0, 4) + "-" + rawDate.slice(4, 6) + "-" + rawDate.slice(6, 8),
+      time: "",
+      kind: "nav",
+      source: "腾讯基金",
+      fetchedAt: Date.now()
+    };
+  }
+
+  function fundQuoteFromEastmoney(row) {
+    if (!row) return null;
+    const name = row.SHORTNAME || "";
+    const nav = Number(row.NAV);
+    const date = row.PDATE || "";
+    if (/货币/.test(name) && !(nav >= 0.99 && nav <= 1.01)) return null;
+    if (!(nav > 0) || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
+    const dayPct = Number(row.NAVCHGRT);
+    return {
+      ok: true,
+      name,
+      price: nav,
+      prev: Number.isFinite(dayPct) ? nav / (1 + dayPct / 100) : null,
+      dayChange: Number.isFinite(dayPct) ? nav - nav / (1 + dayPct / 100) : null,
+      dayPct: Number.isFinite(dayPct) ? dayPct / 100 : null,
+      date,
+      time: "",
+      kind: "nav",
+      source: "天天基金",
+      fetchedAt: Date.now()
+    };
+  }
+
+  async function lookupQuote(type, code) {
+    const holding = { type, code };
+    const now = beijingNow();
+    const symbol = tencentSymbol(holding);
+    let tencent = {};
+    try {
+      tencent = await fetchTencent([symbol]);
+    } catch {}
+    if (type === "fund") {
+      const quote = fundQuoteFromTencent(tencent[symbol] || []);
+      if (quote) return quote;
+      try {
+        const eastmoney = await fetchFundNav([code]);
+        return fundQuoteFromEastmoney(eastmoney[code]);
+      } catch {
+        return null;
+      }
+    }
+    let quote = stockQuoteFromFields(tencent[symbol] || [], now);
+    if (quote) return quote;
+    try {
+      return stockQuoteFromFields(await fetchIfzq(exchangeSymbol(code)), now);
+    } catch {
+      return null;
+    }
+  }
+
+  // 历史价格：股票和场内基金用腾讯日线（不复权的实际收盘价）；场外基金用东方财富的历史单位净值。
+  const historyCache = {};
+
+  async function fetchDailyCloses(h, from, to) {
+    const symbol = exchangeSymbol(h.code);
+    const url = "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=" + symbol + ",day," + from + "," + to + ",640,";
+    const res = await fetch(url, { cache: "no-store" });
+    if (!res.ok) throw new Error("history http");
+    const data = await res.json();
+    const node = data && data.data && data.data[symbol];
+    const rows = (node && node.day) || [];
+    return rows.map((r) => ({ date: String(r[0]), price: Number(r[2]) }))
+      .filter((r) => /^\d{4}-\d{2}-\d{2}$/.test(r.date) && r.price > 0)
+      .sort((a, b) => a.date.localeCompare(b.date));
+  }
+
+  function fetchFundNavHistory(code) {
+    const cached = historyCache["fund:" + code];
+    if (cached && Date.now() - cached.at < 10 * 60 * 1000) return Promise.resolve(cached);
+    return new Promise((resolve) => {
+      const script = document.createElement("script");
+      const timer = setTimeout(() => finish({ rows: [], failed: true }), 12000);
+      let done = false;
+      function finish(result) {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        script.remove();
+        if (result.rows.length) historyCache["fund:" + code] = { ...result, at: Date.now() };
+        resolve(result);
+      }
+      script.onload = () => {
+        const money = window.ishb === true;
+        const arr = window.Data_netWorthTrend;
+        if (money) return finish({ rows: [], money: true });
+        if (!Array.isArray(arr)) return finish({ rows: [], failed: true });
+        const rows = arr.map((pt) => ({ date: beijingDateOf(Number(pt.x)), price: Number(pt.y) }))
+          .filter((r) => /^\d{4}-\d{2}-\d{2}$/.test(r.date) && r.price > 0)
+          .sort((a, b) => a.date.localeCompare(b.date));
+        finish({ rows });
+      };
+      script.onerror = () => finish({ rows: [], failed: true });
+      script.src = "https://fund.eastmoney.com/pingzhongdata/" + code + ".js?v=" + Date.now();
+      document.head.appendChild(script);
+    });
+  }
+
+  function beijingDateOf(ms) {
+    if (!Number.isFinite(ms)) return "";
+    return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(ms));
+  }
+
+  // 返回 { price, date } / { none: 原因 } / { failed: true }
+  async function startPriceOn(h, date) {
+    try {
+      if (h.type === "fund") {
+        const hist = await fetchFundNavHistory(h.code);
+        if (hist.money) return { none: "货币基金没有可对比的历史单位净值" };
+        if (!hist.rows.length) return { failed: true };
+        const prior = hist.rows.filter((r) => r.date <= date).pop();
+        if (prior) return prior;
+        return { none: "这只基金在 " + date + " 之前没有净值记录（最早 " + hist.rows[0].date + "）" };
+      }
+      for (const back of [40, 400]) {
+        const rows = await fetchDailyCloses(h, shiftDate(date, -back), date);
+        const prior = rows.filter((r) => r.date <= date).pop();
+        if (prior) return prior;
+      }
+      // 之前 400 天都没有交易：可能早于上市，或长期停牌。不往后找价格代替
+      const latest = await fetchDailyCloses(h, shiftDate(beijingNow().date, -30), beijingNow().date);
+      if (latest.length) return { none: date + " 当天及之前没有找到交易价格，可能早于上市或长期停牌" };
+      return { failed: true };
+    } catch {
+      return { failed: true };
+    }
+  }
+
+  async function resolveStart(h) {
+    if (!isStartMode(h) || hasStartPrice(h)) return;
+    const result = await startPriceOn(h, h.startDate);
+    if (result.price > 0) {
+      h.startPrice = result.price;
+      h.startPriceDate = result.date;
+      delete h.startError;
+    } else if (result.none) {
+      h.startError = result.none;
+    } else {
+      h.startError = "暂时取不到 " + h.startDate + " 的历史" + priceWord(h.type) + "，点刷新可重试";
+    }
+  }
+
+  async function resolveStarts() {
+    const targets = holdings.filter((h) => isStartMode(h) && !hasStartPrice(h));
+    if (!targets.length) return;
+    await Promise.all(targets.map(resolveStart));
+    saveHoldings();
+    render();
+  }
+
+  // 场内基金的单位净值（只用于显示，市值仍按场内价格算）
+  async function refreshEtfNavs() {
+    const etfs = holdings.filter((h) => h.type === "etf");
+    if (!etfs.length) return;
+    try {
+      const rows = await fetchFundNav([...new Set(etfs.map((h) => h.code))]);
+      for (const h of etfs) {
+        const row = rows[h.code];
+        const nav = row ? Number(row.NAV) : NaN;
+        const date = row ? String(row.PDATE || "") : "";
+        const q = quotes[quoteKey(h)];
+        if (q && nav > 0 && /^\d{4}-\d{2}-\d{2}$/.test(date)) {
+          q.nav = nav;
+          q.navDate = date;
+        }
+      }
+      saveQuotes();
+    } catch {}
+    render();
+  }
+
+  async function refreshQuotes() {
+    if (!holdings.length) {
+      render();
+      return;
+    }
+    if (refreshing) return;
+    refreshing = true;
+    $("refresh").textContent = "更新中";
+    render();
+    const now = beijingNow();
+    const symbols = [...new Set(holdings.map(tencentSymbol))];
+    let tencent = {};
+    let tencentError = "";
+    try {
+      tencent = await fetchTencent(symbols);
+    } catch (err) {
+      tencentError = err.message || "腾讯行情失败";
+    }
+
+    const missingStocks = holdings.filter((h) => h.type !== "fund" && !stockQuoteFromFields(tencent[tencentSymbol(h)] || [], now));
+    await Promise.all(missingStocks.map(async (h) => {
+      try {
+        tencent[tencentSymbol(h)] = await fetchIfzq(exchangeSymbol(h.code));
+      } catch {}
+    }));
+
+    const missingFunds = holdings.filter((h) => h.type === "fund" && !fundQuoteFromTencent(tencent["s_jj" + h.code] || []));
+    let eastmoney = {};
+    if (missingFunds.length) {
+      try {
+        eastmoney = await fetchFundNav(missingFunds.map((h) => h.code));
+      } catch {}
+    }
+
+    let failed = 0;
+    for (const h of holdings) {
+      const key = quoteKey(h);
+      let quote = null;
+      if (h.type === "fund") {
+        quote = fundQuoteFromTencent(tencent["s_jj" + h.code] || []) || fundQuoteFromEastmoney(eastmoney[h.code]);
+      } else {
+        quote = stockQuoteFromFields(tencent[tencentSymbol(h)] || [], now);
+      }
+      if (quote) {
+        quotes[key] = quote;
+        if (quote.name && (!h.name || h.name === h.code)) h.name = quote.name;
+      } else {
+        failed += 1;
+        const prev = quotes[key];
+        quotes[key] = prev && prev.ok
+          ? { ...prev, stale: true, error: "刷新失败，仍显示上次行情" }
+          : { ok: false, error: tencentError || "行情获取失败", fetchedAt: Date.now() };
+      }
+    }
+    lastRefreshAt = Date.now();
+    saveHoldings();
+    saveQuotes();
+    refreshing = false;
+    $("refresh").textContent = "刷新";
+    $("freshness").dataset.failed = String(failed);
+    render();
+    resolveStarts();
+    refreshEtfNavs();
+    if (tab === "returns") loadReturns(true);
+    if (tab === "dca") loadDcaData();
+  }
+
+  function position(h) {
+    const q = quotes[quoteKey(h)];
+    const shares = Number(h.shares);
+    const cost = Number(h.cost);
+    if (!q || !q.ok || !(q.price > 0)) {
+      return { quote: q, value: null, pnl: null, rate: null, dayPnl: null, dayPct: null };
+    }
+    const value = shares * q.price;
+    const dayPnl = Number.isFinite(q.dayChange) ? shares * q.dayChange : null;
+    if (isStartMode(h)) {
+      if (!hasStartPrice(h)) return { quote: q, value, pnl: null, rate: null, dayPnl, dayPct: q.dayPct, base: null, start: true };
+      const base = shares * Number(h.startPrice);
+      const pnl = value - base;
+      return { quote: q, value, pnl, rate: base > 0 ? pnl / base : null, dayPnl, dayPct: q.dayPct, base, start: true };
+    }
+    const pnl = value - cost;
+    return { quote: q, value, pnl, rate: cost > 0 ? pnl / cost : null, dayPnl, dayPct: q.dayPct, base: cost };
+  }
+
+  function sortedHoldings() {
+    const rows = holdings.slice();
+    if (prefs.sort === "name") {
+      rows.sort((a, b) => String(a.name || a.code).localeCompare(String(b.name || b.code), "zh-CN"));
+    } else if (prefs.sort === "value") {
+      rows.sort((a, b) => (position(b).value ?? -Infinity) - (position(a).value ?? -Infinity));
+    } else if (prefs.sort === "pnl") {
+      rows.sort((a, b) => (position(b).pnl ?? -Infinity) - (position(a).pnl ?? -Infinity));
+    }
+    return rows;
+  }
+
+  function groupOf(h) {
+    return h.type === "stock" ? "stock" : "fund";
+  }
+
+  function render() {
+    const has = holdings.length > 0;
+    emptyEl.hidden = has;
+    summaryEl.hidden = !has;
+
+    if (!has) {
+      listEl.innerHTML = "";
+      bannerEl.hidden = true;
+      return;
+    }
+
+    let totalValue = 0;
+    let priced = 0;
+    let failed = 0;
+    let dayTotal = 0;
+    let dayCount = 0;
+    const groups = {
+      fund: { value: 0, cost: 0, priced: 0, count: 0 },
+      stock: { value: 0, cost: 0, priced: 0, count: 0 }
+    };
+
+    const rows = sortedHoldings().map((h) => {
+      const p = position(h);
+      const g = groups[groupOf(h)];
+      g.count += 1;
+      if (p.value != null) {
+        totalValue += p.value;
+        priced += 1;
+        g.value += p.value;
+        g.priced += 1;
+      } else {
+        failed += 1;
+      }
+      if (p.dayPnl != null) {
+        dayTotal += p.dayPnl;
+        dayCount += 1;
+      }
+      const q = p.quote;
+      const pending = refreshing && !(q && q.ok);
+      const kind = q && q.ok ? kindLabel(q.kind) : pending ? "等待行情" : "行情失败";
+      const when = q && q.ok
+        ? (q.time ? q.date.slice(5) + " " + q.time.slice(0, 5) : "净值日 " + q.date.slice(5))
+        : pending ? "正在获取行情" : ((q && q.error) || "等待行情");
+      const stale = q && q.stale ? " · 上次行情" : "";
+      const failClass = !pending && q && !q.ok ? " fail" : "";
+      const dayText = p.dayPct == null ? "" : (h.type === "fund" ? "日涨跌 " : "今日 ") + pct(p.dayPct);
+      let priceLine;
+      if (h.type === "fund") {
+        priceLine = q && q.ok
+          ? "单位净值 " + priceText(q.price, h.type) + " · 净值日期 " + q.date
+          : when;
+      } else {
+        priceLine = (q && q.ok ? "现价 " + priceText(q.price, h.type) + " · " : "") + when;
+      }
+      const navLine = h.type === "etf" && q && q.ok && q.nav > 0
+        ? `<small>单位净值 ${priceText(q.nav, "etf")} · 净值日期 ${esc(q.navDate)}</small>` : "";
+      let baseLine;
+      if (isStartMode(h)) {
+        if (hasStartPrice(h)) {
+          const used = h.startPriceDate === h.startDate ? "" : "（" + mdDate(h.startDate) + " 无" + priceWord(h.type) + "）";
+          baseLine = h.startPriceDate === h.startDate
+            ? "起始 " + h.startDate + " · 起始" + priceWord(h.type) + " " + priceText(Number(h.startPrice), h.type)
+            : "起始 " + h.startDate + " · 按 " + h.startPriceDate + " " + priceWord(h.type) + " " + priceText(Number(h.startPrice), h.type);
+        } else {
+          baseLine = "起始 " + h.startDate + " · " + (h.startError || "正在取起始" + priceWord(h.type));
+        }
+      } else {
+        baseLine = "成本 " + money(h.cost);
+      }
+      return `<button type="button" class="item" data-id="${esc(h.id)}">
+        <div class="left">
+          <b>${esc(h.name || h.code)}</b>
+          <small class="${failClass}">${esc(TYPE_LABEL[h.type])} ${esc(h.code)} · ${esc(kind)}${esc(stale)}</small>
+          <small>${esc(priceLine)}</small>
+          ${navLine}
+          <small>${esc(baseLine)}${dayText ? ` · <span class="${tonePct(p.dayPct)}">${esc(dayText)}</span>` : ""}</small>
+        </div>
+        <div class="right">
+          <b>${p.value == null ? "—" : money(p.value)}</b>
+          <small class="${tone(p.pnl)}">${p.pnl == null ? "—" : signed(p.pnl)}</small>
+          <small class="${tonePct(p.rate)}">${p.rate == null ? "—" : pct(p.rate)}</small>
+        </div>
+      </button>`;
+    }).join("");
+    listEl.innerHTML = rows;
+
+    const pricedHoldings = holdings.filter((h) => position(h).value != null);
+    const basedHoldings = pricedHoldings.filter((h) => position(h).base != null);
+    const basePriced = basedHoldings.reduce((s, h) => s + position(h).base, 0);
+    const basedValue = basedHoldings.reduce((s, h) => s + position(h).value, 0);
+    const pnl = basedHoldings.length ? basedValue - basePriced : null;
+    const noStart = pricedHoldings.length - basedHoldings.length;
+    $("totalValue").textContent = priced ? money(totalValue) : "—";
+    $("totalPnl").className = "pnl " + tone(pnl);
+    $("totalPnl").textContent = (pnl == null ? "—" : signed(pnl) + "   " + pct(basePriced > 0 ? pnl / basePriced : null)) +
+      (noStart && pnl != null ? "   （" + noStart + " 只未计入）" : "");
+
+    if (dayCount) {
+      const onlyFunds = holdings.every((h) => h.type !== "stock");
+      const onlyStocks = holdings.every((h) => h.type === "stock");
+      const label = onlyFunds ? "日涨跌" : onlyStocks ? "今日变动" : "今日 / 日涨跌";
+      $("todayPnl").className = "meta " + tone(dayTotal);
+      $("todayPnl").textContent = label + " " + signed(dayTotal);
+    } else {
+      $("todayPnl").textContent = "";
+    }
+
+    const both = groups.fund.count && groups.stock.count;
+    $("splitTotals").hidden = !both;
+    if (both) {
+      $("splitTotals").innerHTML = "";
+      const box = document.createElement("div");
+      box.className = "split";
+      box.innerHTML = ["fund", "stock"].map((key) => {
+        const g = groups[key];
+        const inGroup = holdings.filter((h) => groupOf(h) === key && position(h).value != null && position(h).base != null);
+        const gp = inGroup.length ? inGroup.reduce((s, h) => s + position(h).value - position(h).base, 0) : null;
+        return `<div><small>${key === "fund" ? "基金" : "股票"}</small><b>${g.priced ? money(g.value) : "—"}</b><small class="${tone(gp)}">${gp == null ? "—" : signed(gp)}</small></div>`;
+      }).join("");
+      $("splitTotals").appendChild(box);
+    }
+
+    const now = beijingNow();
+    const failCount = Number($("freshness").dataset.failed || failed);
+    $("freshness").textContent = refreshing
+      ? "正在更新行情…"
+      : (prefs.masked ? "金额已隐藏 · " : "") + "刷新于 " + now.time.slice(0, 5) + (failCount ? " · " + failCount + " 只未更新" : "");
+
+    if (!refreshing && failed) {
+      bannerEl.hidden = false;
+      bannerEl.textContent = priced
+        ? "部分行情获取失败，未使用估算数字。"
+        : "行情获取失败，没有显示估算价格。";
+    } else {
+      bannerEl.hidden = true;
+    }
+  }
+
+  function openSheet(title, html, onSubmit, caption) {
+    $("sheetTitle").textContent = title;
+    sheetError.className = "error";
+    sheetError.textContent = "";
+    form.innerHTML = html + (onSubmit ? `<button class="solid">${caption || "保存"}</button>` : "");
+    form.onsubmit = (event) => {
+      event.preventDefault();
+      if (!onSubmit) return;
+      sheetError.className = "error";
+      sheetError.textContent = "";
+      Promise.resolve().then(() => onSubmit()).catch((err) => {
+        sheetError.className = "error";
+        sheetError.textContent = err.message || "无法保存";
+      });
+    };
+    if (!sheet.open) sheet.showModal();
+  }
+
+  function closeSheet() {
+    if (sheet.open) sheet.close();
+    editingId = null;
+  }
+
+  let formMode = "cost";
+
+  function holdingForm(h) {
+    const type = h ? h.type : "fund";
+    const q = h ? quotes[quoteKey(h)] : null;
+    let quoteLine = "";
+    if (q && q.ok) {
+      if (h.type === "fund") quoteLine = `<p class="hint">单位净值 ${priceText(q.price, h.type)} · 净值日期 ${esc(q.date)}</p>`;
+      else {
+        quoteLine = `<p class="hint">现价 ${priceText(q.price, h.type)} · ${esc(kindLabel(q.kind))} · ${esc(q.time ? q.date + " " + q.time : q.date)}`;
+        if (h.type === "etf" && q.nav > 0) quoteLine += `<br>单位净值 ${priceText(q.nav, "etf")} · 净值日期 ${esc(q.navDate)}`;
+        quoteLine += `</p>`;
+      }
+    }
+    const startMode = formMode === "start";
+    const currentValue = h && q && q.ok ? Number(h.shares) * q.price : null;
+    return `
+      ${quoteLine}
+      <label for="type">类型</label>
+      <select id="type">
+        <option value="fund"${type === "fund" ? " selected" : ""}>场外基金</option>
+        <option value="etf"${type === "etf" ? " selected" : ""}>场内基金 / ETF</option>
+        <option value="stock"${type === "stock" ? " selected" : ""}>股票</option>
+      </select>
+      <label for="code">代码</label>
+      <div class="row">
+        <input id="code" inputmode="numeric" maxlength="6" value="${esc(h ? h.code : "")}" placeholder="6 位代码">
+        <button type="button" class="ghost" id="lookup" style="flex:0 0 auto;padding:0 8px">查询</button>
+      </div>
+      <label for="name">名称</label>
+      <input id="name" maxlength="40" value="${esc(h ? h.name : "")}" placeholder="可查询后自动填入">
+      <div class="modes" role="tablist">
+        <button type="button" data-mode="cost" class="${startMode ? "" : "sel"}">按总成本</button>
+        <button type="button" data-mode="start" class="${startMode ? "sel" : ""}">按初始持仓日期</button>
+      </div>
+      <div id="costFields"${startMode ? " hidden" : ""}>
+        <label for="shares">份额 / 股数</label>
+        <input id="shares" type="number" step="any" min="0" value="${h ? esc(h.shares) : ""}" placeholder="例如 1000">
+        <label for="amount">或持有金额（有行情时换算）</label>
+        <input id="amount" type="number" step="any" min="0" placeholder="可选">
+        <label for="cost">总成本（元）</label>
+        <input id="cost" type="number" step="any" min="0" value="${h && !isStartMode(h) ? esc(h.cost) : ""}" placeholder="买入花费合计">
+      </div>
+      <div id="startFields"${startMode ? "" : " hidden"}>
+        <label for="startDate">初始持仓日期</label>
+        <input id="startDate" type="date" value="${h && isStartMode(h) ? esc(h.startDate) : ""}" max="${beijingNow().date}">
+        <label for="nowAmount">现在的持仓金额（元）</label>
+        <input id="nowAmount" type="number" step="any" min="0" value="${h && isStartMode(h) && currentValue != null ? currentValue.toFixed(2) : ""}" placeholder="现在这只持仓值多少钱">
+        <label for="startShares">份额 / 股数（可不填）</label>
+        <input id="startShares" type="number" step="any" min="0" value="${h && isStartMode(h) ? esc(h.shares) : ""}" placeholder="不填则按 现在的持仓金额 ÷ 当前价格 计算">
+        <p class="hint" id="startHint">从初始持仓日期那天的价格或净值开始算，不用填总成本。那天不是交易日时，用之前最近一个交易日的价格。</p>
+        <div class="preview" id="startPreview" hidden></div>
+      </div>
+      ${h ? '<button type="button" class="danger" id="removeHolding">删除这只持仓</button>' : ""}
+    `;
+  }
+
+  function currentDraft() {
+    return {
+      type: $("type").value,
+      code: $("code").value.trim(),
+      name: $("name").value.trim(),
+      shares: $("shares").value.trim(),
+      amount: $("amount").value.trim(),
+      cost: $("cost").value.trim()
+    };
+  }
+
+  async function lookupDraft() {
+    const draft = currentDraft();
+    if (!/^\d{6}$/.test(draft.code)) {
+      sheetError.className = "error";
+      sheetError.textContent = "请输入 6 位代码";
+      return;
+    }
+    sheetError.className = "hint";
+    sheetError.textContent = "正在查询…";
+    const quote = await lookupQuote(draft.type, draft.code);
+    if (quote && quote.ok) {
+      const key = draft.type + ":" + draft.code;
+      quotes[key] = { ...(quotes[key] || {}), ...quote };
+      if (draft.type === "etf") {
+        try {
+          const rows = await fetchFundNav([draft.code]);
+          const row = rows[draft.code];
+          if (row && Number(row.NAV) > 0) {
+            quotes[key].nav = Number(row.NAV);
+            quotes[key].navDate = row.PDATE;
+          }
+        } catch {}
+      }
+      saveQuotes();
+      if (!$("name").value.trim()) $("name").value = quote.name || "";
+      sheetError.className = "hint";
+      const q = quotes[key];
+      if (draft.type === "fund") sheetError.textContent = "单位净值 " + priceText(quote.price, "fund") + " · 净值日期 " + quote.date;
+      else sheetError.textContent = "现价 " + priceText(quote.price, draft.type) + (draft.type === "etf" && q.nav > 0 ? " · 单位净值 " + priceText(q.nav, "etf") + "（" + q.navDate + "）" : "");
+    } else {
+      sheetError.className = "error";
+      sheetError.textContent = "未找到行情，请核对类型和代码";
+    }
+    updatePreview();
+  }
+
+  async function quoteForDraft(type, code) {
+    let q = quotes[type + ":" + code];
+    if (q && q.ok && q.price > 0 && !q.stale) return q;
+    const fresh = await lookupQuote(type, code);
+    if (fresh && fresh.ok) {
+      quotes[type + ":" + code] = { ...(q || {}), ...fresh };
+      saveQuotes();
+      return quotes[type + ":" + code];
+    }
+    return q && q.ok && q.price > 0 ? q : null;
+  }
+
+  let previewSeq = 0;
+  async function updatePreview() {
+    const box = $("startPreview");
+    if (!box || formMode !== "start") return;
+    const seq = ++previewSeq;
+    const type = $("type").value;
+    const code = $("code").value.trim();
+    const date = $("startDate").value;
+    const amountText = $("nowAmount").value.trim();
+    const sharesText = $("startShares").value.trim();
+    if (date > beijingNow().date) {
+      box.hidden = false;
+      box.textContent = "初始持仓日期不能晚于今天";
+      return;
+    }
+    if (!/^\d{6}$/.test(code) || !/^\d{4}-\d{2}-\d{2}$/.test(date) || (!(Number(amountText) > 0) && !(Number(sharesText) > 0))) {
+      box.hidden = true;
+      return;
+    }
+    box.hidden = false;
+    box.textContent = "正在计算…";
+    const q = await quoteForDraft(type, code);
+    const start = await startPriceOn({ type, code }, date);
+    if (seq !== previewSeq || !$("startPreview")) return;
+    if (!q) {
+      box.textContent = "还没有取到当前" + priceWord(type) + "，暂时算不出。";
+      return;
+    }
+    if (!(start.price > 0)) {
+      box.textContent = start.none || ("暂时取不到 " + date + " 的历史" + priceWord(type) + "，保存后可点刷新重试。");
+      return;
+    }
+    const shares = Number(sharesText) > 0 ? Number(sharesText) : Number(amountText) / q.price;
+    const nowValue = shares * q.price;
+    const base = shares * start.price;
+    const pnl = nowValue - base;
+    const usedNote = start.date === date ? "" : "（" + mdDate(date) + " 无" + priceWord(type) + "，用之前最近一个交易日）";
+    box.innerHTML = `当前${priceWord(type)} ${priceText(q.price, type)} · 份额约 ${shares.toLocaleString("zh-CN", { maximumFractionDigits: 2 })}<br>` +
+      `起始按 ${esc(start.date)} ${priceWord(type)} ${priceText(start.price, type)}${esc(usedNote)}<br>` +
+      `起始市值 ${money(base)} · 现在市值 ${money(nowValue)}<br>` +
+      `<b class="${tone(pnl)}">从起始日到现在 ${signed(pnl)}　${pct(base > 0 ? pnl / base : null)}</b>`;
+  }
+
+  async function saveDraft() {
+    const draft = currentDraft();
+    if (!TYPE_LABEL[draft.type]) throw new Error("请选择类型");
+    if (!/^\d{6}$/.test(draft.code)) throw new Error("请输入 6 位代码");
+    const duplicate = holdings.find((h) => h.id !== editingId && h.type === draft.type && h.code === draft.code);
+    if (duplicate) throw new Error("这只持仓已存在，请直接编辑");
+    const previous = holdings.find((h) => h.id === editingId);
+
+    if (formMode === "start") {
+      const startDate = $("startDate").value;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(startDate)) throw new Error("请选择初始持仓日期");
+      if (startDate > beijingNow().date) throw new Error("初始持仓日期不能晚于今天");
+      const amountText = $("nowAmount").value.trim();
+      const sharesText = $("startShares").value.trim();
+      const amount = Number(amountText);
+      let shares = Number(sharesText);
+      const q = await quoteForDraft(draft.type, draft.code);
+      if (!(shares > 0)) {
+        if (!(amount > 0)) throw new Error("请填写现在的持仓金额");
+        if (!q) throw new Error("还没有取到当前" + priceWord(draft.type) + "，请点查询后再试，或填写份额");
+        shares = amount / q.price;
+      }
+      const name = draft.name || (q && q.name) || draft.code;
+      const record = { id: editingId || uid(), type: draft.type, code: draft.code, name, shares, cost: null, startDate };
+      if (previous && isStartMode(previous) && previous.startDate === startDate && previous.code === draft.code && previous.type === draft.type && hasStartPrice(previous)) {
+        record.startPrice = previous.startPrice;
+        record.startPriceDate = previous.startPriceDate;
+      }
+      await resolveStart(record);
+      if (record.cost == null) record.cost = hasStartPrice(record) ? shares * Number(record.startPrice) : (q ? shares * q.price : 0);
+      if (editingId) holdings = holdings.map((h) => h.id === editingId ? record : h);
+      else holdings.push(record);
+      saveHoldings();
+      closeSheet();
+      render();
+      refreshQuotes();
+      return;
+    }
+
+    const cost = Number(draft.cost);
+    if (!(cost >= 0) || draft.cost === "") throw new Error("请填写总成本");
+    let shares = Number(draft.shares);
+    const amount = Number(draft.amount);
+    const q = quotes[draft.type + ":" + draft.code];
+    if (!(shares > 0) && amount > 0) {
+      if (!(q && q.ok && q.price > 0)) throw new Error("还没有行情，请先填写份额，或点查询后再用金额换算");
+      shares = amount / q.price;
+    }
+    if (!(shares > 0)) throw new Error("请填写份额，或填写持有金额");
+    const name = draft.name || (q && q.name) || draft.code;
+    const record = { id: editingId || uid(), type: draft.type, code: draft.code, name, shares, cost };
+    if (editingId) holdings = holdings.map((h) => h.id === editingId ? record : h);
+    else holdings.push(record);
+    saveHoldings();
+    closeSheet();
+    render();
+    refreshQuotes();
+  }
+
+  function openEditor(id) {
+    editingId = id || null;
+    const current = holdings.find((h) => h.id === id);
+    formMode = current && isStartMode(current) ? "start" : "cost";
+    openSheet(current ? "编辑持仓" : "添加持仓", holdingForm(current), saveDraft, current ? "保存" : "添加");
+    bindEditor(current);
+  }
+
+  function bindEditor(current) {
+    $("lookup").onclick = () => lookupDraft();
+    $("code").addEventListener("change", () => {
+      if (!$("name").value) lookupDraft();
+      else updatePreview();
+    });
+    form.querySelectorAll("[data-mode]").forEach((button) => {
+      button.onclick = () => {
+        if (formMode === button.dataset.mode) return;
+        const keep = { type: $("type").value, code: $("code").value, name: $("name").value };
+        formMode = button.dataset.mode;
+        const draftCurrent = current ? { ...current, ...keep } : null;
+        const html = holdingForm(draftCurrent);
+        const submit = form.querySelector("button.solid");
+        form.innerHTML = html + (submit ? submit.outerHTML : "");
+        if (!current) {
+          $("type").value = keep.type;
+          $("code").value = keep.code;
+          $("name").value = keep.name;
+        }
+        bindEditor(current);
+        updatePreview();
+      };
+    });
+    ["startDate", "nowAmount", "startShares", "type"].forEach((id) => {
+      const el = $(id);
+      if (el) el.addEventListener("change", () => updatePreview());
+    });
+    if (current) {
+      $("removeHolding").onclick = () => {
+        holdings = holdings.filter((h) => h.id !== current.id);
+        saveHoldings();
+        closeSheet();
+        render();
+      };
+    }
+    updatePreview();
+  }
+
+  function parseType(value) {
+    const key = String(value || "").trim();
+    return TYPE_ALIAS[key] || TYPE_ALIAS[key.toLowerCase()] || "";
+  }
+
+  function normalizeHolding(raw) {
+    const type = parseType(raw.type || raw.类型 || raw.kind);
+    const code = String(raw.code || raw.代码 || raw.c || "").trim();
+    const name = String(raw.name || raw.名称 || raw.cName || "").trim();
+    const shares = Number(raw.shares ?? raw.份额 ?? raw.qty ?? raw.q);
+    const cost = Number(raw.cost ?? raw.成本 ?? raw.b);
+    if (!type) throw new Error("缺少类型：请填写 股票、场内基金 或 场外基金");
+    if (!/^\d{6}$/.test(code)) throw new Error("代码必须是 6 位数字：" + code);
+    if (!(shares > 0)) throw new Error(code + " 的份额无效");
+    const startDate = String(raw.startDate || raw.初始持仓日期 || "").trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(startDate)) {
+      const record = { id: uid(), type, code, name: name || code, shares, cost: cost >= 0 ? cost : 0, startDate };
+      const sp = Number(raw.startPrice ?? raw.起始价格);
+      const spd = String(raw.startPriceDate || raw.起始价格日期 || "").trim();
+      if (sp > 0 && /^\d{4}-\d{2}-\d{2}$/.test(spd) && spd <= startDate) {
+        record.startPrice = sp;
+        record.startPriceDate = spd;
+      }
+      return record;
+    }
+    if (!(cost >= 0) || Number.isNaN(cost)) throw new Error(code + " 的成本无效");
+    return { id: uid(), type, code, name: name || code, shares, cost };
+  }
+
+  function fromInvestBackup(data) {
+    if (!data || data.version !== 1 || !Array.isArray(data.funds)) return null;
+    return data.funds.map((fund) => {
+      if (!fund || !/^\d{6}$/.test(String(fund.c || "")) || !Array.isArray(fund.lots) || !fund.lots.length) {
+        throw new Error("Invest 备份中的基金记录不完整");
+      }
+      let shares = 0;
+      let cost = 0;
+      for (const lot of fund.lots) {
+        const q = Number(lot.q);
+        const b = Number(lot.b);
+        if (!Number.isFinite(q) || !Number.isFinite(b)) throw new Error("Invest 备份中的份额或成本无效");
+        shares += q;
+        cost += b;
+      }
+      if (!(shares > 0)) return null;
+      return {
+        id: uid(),
+        type: "fund",
+        code: String(fund.c),
+        name: String(fund.name || fund.c),
+        shares,
+        cost
+      };
+    }).filter(Boolean);
+  }
+
+  function parseCsv(text) {
+    const lines = text.replace(/^\uFEFF/, "").split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+    if (!lines.length) throw new Error("没有可导入的内容");
+    const split = (line) => line.split(/[,，\t]/).map((cell) => cell.trim());
+    let rows = lines.map(split);
+    const head = rows[0].map((cell) => cell.toLowerCase());
+    const hasHeader = head.some((cell) => ["类型", "代码", "名称", "份额", "成本", "type", "code", "name", "shares", "cost"].includes(cell));
+    if (hasHeader) rows = rows.slice(1);
+    return rows.map((cols) => {
+      if (cols.length < 4) throw new Error("每行至少需要：类型,代码,名称,份额,成本");
+      const [type, code, name, shares, cost] = cols.length === 4 ? [cols[0], cols[1], "", cols[2], cols[3]] : cols;
+      return normalizeHolding({ type, code, name, shares, cost });
+    });
+  }
+
+  function parseImport(text) {
+    const raw = String(text || "").trim();
+    if (!raw) throw new Error("请粘贴内容或选择文件");
+    if (raw[0] === "{" || raw[0] === "[") {
+      const data = JSON.parse(raw);
+      const invest = fromInvestBackup(data);
+      if (invest) return invest;
+      const list = Array.isArray(data) ? data : data.holdings;
+      if (!Array.isArray(list)) throw new Error("无法识别该 JSON。请使用本应用备份、Invest 备份，或简易 holdings 格式");
+      return list.map(normalizeHolding);
+    }
+    return parseCsv(raw);
+  }
+
+  function mergeHoldings(incoming) {
+    const next = holdings.slice();
+    for (const item of incoming) {
+      const index = next.findIndex((h) => h.type === item.type && h.code === item.code);
+      if (index >= 0) next[index] = { ...item, id: next[index].id };
+      else next.push(item);
+    }
+    holdings = next;
+    saveHoldings();
+  }
+
+  function backupPayload() {
+    return JSON.stringify({
+      version: 1,
+      app: "持仓收益",
+      holdings: holdings.map((h) => ({
+        type: TYPE_LABEL[h.type],
+        code: h.code,
+        name: h.name,
+        shares: h.shares,
+        cost: h.cost,
+        ...(isStartMode(h) ? {
+          startDate: h.startDate,
+          ...(hasStartPrice(h) ? { startPrice: h.startPrice, startPriceDate: h.startPriceDate } : {})
+        } : {})
+      }))
+    }, null, 2);
+  }
+
+  function exportText() {
+    const rows = [["类型", "代码", "名称", "份额", "成本"]].concat(
+      holdings.map((h) => [TYPE_LABEL[h.type], h.code, h.name, h.shares, h.cost])
+    );
+    return rows.map((cols) => cols.join(",")).join("\n");
+  }
+
+  function openImport() {
+    openSheet("导入持仓", `
+      <label class="file">选择文件<input id="file" type="file" accept=".json,.csv,.txt,application/json,text/csv,text/plain" hidden></label>
+      <label for="paste">或粘贴内容</label>
+      <textarea id="paste" spellcheck="false" placeholder="粘贴备份或简易表格"></textarea>
+      <details>
+        <summary>格式说明</summary>
+        <p class="hint">简易格式每行一只，逗号分隔。类型填写：股票、场内基金、场外基金。</p>
+        <pre>类型,代码,名称,份额,成本
+股票,600519,贵州茅台,100,150000
+场内基金,510300,沪深300ETF,1000,4000
+场外基金,000001,华夏成长混合,1000,1200</pre>
+        <p class="hint">也可使用 JSON：</p>
+        <pre>{"holdings":[{"type":"股票","code":"600519","name":"贵州茅台","shares":100,"cost":150000}]}</pre>
+        <p class="hint">本应用导出的备份，以及 Invest 账本备份（version 为 1，含 funds 数组）都可以导入。</p>
+      </details>
+    `, () => {
+      const incoming = parseImport($("paste").value);
+      if (!incoming.length) throw new Error("没有读到持仓");
+      mergeHoldings(incoming);
+      closeSheet();
+      render();
+      refreshQuotes();
+    }, "导入");
+    $("file").onchange = async (event) => {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      $("paste").value = await file.text();
+    };
+  }
+
+  function openExport() {
+    if (!holdings.length) {
+      openSheet("导出备份", `<p class="hint">还没有持仓可导出。</p>`);
+      return;
+    }
+    openSheet("导出备份", `
+      <p class="hint">复制下面内容保存。以后可在导入里粘贴恢复。</p>
+      <textarea id="backup" spellcheck="false"></textarea>
+      <button type="button" class="ghost" id="selectBackup">全选</button>
+      <button type="button" class="ghost" id="downloadBackup">下载文件</button>
+      <details>
+        <summary>表格格式</summary>
+        <textarea id="csvBackup" spellcheck="false"></textarea>
+      </details>
+    `);
+    $("backup").value = backupPayload();
+    $("csvBackup").value = exportText();
+    $("selectBackup").onclick = () => {
+      $("backup").focus();
+      $("backup").select();
+    };
+    $("downloadBackup").onclick = () => {
+      const blob = new Blob([backupPayload()], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "持仓收益备份.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+  }
+
+  function openMenu() {
+    openSheet("更多", `
+      <button type="button" class="menu-item" id="menuImport">导入持仓<small>粘贴或选择文件</small></button>
+      <button type="button" class="menu-item" id="menuExport">导出备份<small>复制或下载，便于换机恢复</small></button>
+      <button type="button" class="menu-item" id="menuMask">${prefs.masked ? "显示金额" : "隐藏金额"}<small>在别人面前先遮住数字</small></button>
+      <p class="hint">排序</p>
+      <div class="sorts">
+        ${SORTS.map(([key, label]) => `<button type="button" data-sort="${key}" class="${prefs.sort === key ? "sel" : ""}">${label}</button>`).join("")}
+      </div>
+    `);
+    $("menuImport").onclick = openImport;
+    $("menuExport").onclick = openExport;
+    $("menuMask").onclick = () => {
+      prefs.masked = !prefs.masked;
+      savePrefs();
+      closeSheet();
+      render();
+    };
+    form.querySelectorAll("[data-sort]").forEach((button) => {
+      button.onclick = () => {
+        prefs.sort = button.dataset.sort;
+        savePrefs();
+        closeSheet();
+        render();
+      };
+    });
+  }
+
+  // ---------- 收益页：收益曲线 + 每日 / 每周 / 每月 / 每年 ----------
+  const RETURNS_STORE = "shera.returns.v1";
+  const DCA_STORE = "shera.dca.v1";
+  const RANGES = [["1m", "近1月", 31], ["3m", "近3月", 92], ["1y", "近1年", 366], ["all", "全部", 0]];
+  const PERIOD_NAMES = { day: "每日", week: "每周", month: "每月", year: "每年" };
+  let tab = "holdings";
+  let range = "all";
+  let period = "day";
+  let periodView = "list";
+  let returnsLoading = false;
+  let returnsLoadedAt = 0;
+  const seriesCache = {};
+  let dca = loadDca();
+
+  function loadDca() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(DCA_STORE) || "null");
+      if (raw && Array.isArray(raw.plans)) {
+        return { plans: raw.plans.filter((p) => p && p.id && TYPE_LABEL[p.type] && /^\d{6}$/.test(p.code)),
+          records: Array.isArray(raw.records) ? raw.records.filter((r) => r && r.id && r.planId && /^\d{4}-\d{2}-\d{2}$/.test(r.date) && Number(r.amount) > 0) : [] };
+      }
+    } catch {}
+    return { plans: [], records: [] };
+  }
+
+  function saveDca() {
+    localStorage.setItem(DCA_STORE, JSON.stringify(dca));
+  }
+
+  function weekdayOf(date) {
+    return new Date(Date.UTC(+date.slice(0, 4), +date.slice(5, 7) - 1, +date.slice(8, 10))).getUTCDay();
+  }
+
+  function periodKey(kind, date) {
+    if (kind === "day") return date;
+    if (kind === "month") return date.slice(0, 7);
+    if (kind === "year") return date.slice(0, 4);
+    return shiftDate(date, -((weekdayOf(date) + 6) % 7));
+  }
+
+  function periodLabel(kind, key) {
+    if (kind === "day") return key;
+    if (kind === "month") return key.slice(0, 4) + "年" + Number(key.slice(5)) + "月";
+    if (kind === "year") return key + "年";
+    return key + " ~ " + shiftDate(key, 6).slice(5);
+  }
+
+  async function fetchStockSeries(h, from) {
+    const symbol = exchangeSymbol(h.code);
+    const url = "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=" + symbol + ",day," + from + "," + beijingNow().date + ",2000,";
+    const res = await fetch(url, { cache: "no-store" });
+    if (!res.ok) throw new Error("history http");
+    const data = await res.json();
+    const node = data && data.data && data.data[symbol];
+    const rows = (node && node.day) || [];
+    return rows.map((r) => ({ date: String(r[0]), price: Number(r[2]) }))
+      .filter((r) => /^\d{4}-\d{2}-\d{2}$/.test(r.date) && r.price > 0)
+      .sort((a, b) => a.date.localeCompare(b.date));
+  }
+
+  // 每只持仓的历史价格序列（含最新行情）
+  async function seriesFor(h) {
+    const key = quoteKey(h);
+    let entry = seriesCache[key];
+    if (!entry || Date.now() - entry.at > 10 * 60 * 1000) {
+      let rows = [];
+      let money = false;
+      try {
+        if (h.type === "fund") {
+          const hist = await fetchFundNavHistory(h.code);
+          rows = hist.rows || [];
+          money = !!hist.money;
+        } else {
+          rows = await fetchStockSeries(h, "1990-01-01");
+        }
+      } catch {
+        rows = [];
+      }
+      entry = { rows, money, at: Date.now(), failed: !rows.length && !money };
+      if (rows.length || money) seriesCache[key] = entry;
+    }
+    const rows = entry.rows.slice();
+    const q = quotes[key];
+    if (q && q.ok && q.price > 0 && /^\d{4}-\d{2}-\d{2}$/.test(q.date || "")) {
+      const last = rows[rows.length - 1];
+      if (!last || q.date > last.date) rows.push({ date: q.date, price: q.price });
+      else if (q.date === last.date) rows[rows.length - 1] = { date: q.date, price: q.price };
+    }
+    return { rows, money: entry.money, failed: entry.failed };
+  }
+
+  function priceAt(rows, date) {
+    let found = null;
+    for (const r of rows) {
+      if (r.date <= date) found = r;
+      else break;
+    }
+    return found;
+  }
+
+  // 起点：有初始持仓日期的，用起始日的价格；只有成本的，按 成本 ÷ 份额 当作成本单价，不知道买入日，从有记录以来算
+  function basisOf(h) {
+    if (isStartMode(h)) {
+      if (!hasStartPrice(h)) return null;
+      return { unit: Number(h.startPrice), date: h.startPriceDate, chosen: h.startDate, kind: "start" };
+    }
+    const shares = Number(h.shares);
+    const cost = Number(h.cost);
+    if (!(shares > 0) || !(cost > 0)) return null;
+    return { unit: cost / shares, date: null, kind: "cost" };
+  }
+
+  async function buildReturns() {
+    const items = [];
+    const excluded = [];
+    for (const h of holdings) {
+      const basis = basisOf(h);
+      if (!basis) {
+        excluded.push({ h, reason: isStartMode(h) ? (h.startError || "起始价格还没取到") : "成本为 0，算不出收益率" });
+        continue;
+      }
+      const s = await seriesFor(h);
+      if (s.money) {
+        excluded.push({ h, reason: "货币基金没有可对比的历史净值" });
+        continue;
+      }
+      if (!s.rows.length) {
+        excluded.push({ h, reason: "暂时取不到历史" + priceWord(h.type) });
+        continue;
+      }
+      items.push({ h, basis, rows: s.rows, shares: Number(h.shares) });
+    }
+    return { items, excluded };
+  }
+
+  function curvePoints(items) {
+    if (!items.length) return [];
+    const startDates = items.filter((it) => it.basis.kind === "start").map((it) => it.basis.date);
+    let from;
+    if (startDates.length) from = startDates.sort()[0];
+    else from = items.map((it) => it.rows[0].date).sort()[0];
+    const dates = new Set();
+    for (const it of items) for (const r of it.rows) if (r.date >= from) dates.add(r.date);
+    for (const d of startDates) dates.add(d);
+    const sorted = [...dates].sort();
+    const points = [];
+    for (const date of sorted) {
+      let value = 0;
+      let base = 0;
+      let counted = 0;
+      for (const it of items) {
+        if (it.basis.kind === "start" && date < it.basis.date) continue;
+        let price;
+        if (it.basis.kind === "start" && date === it.basis.date) price = it.basis.unit;
+        else {
+          const p = priceAt(it.rows, date);
+          if (!p) continue;
+          price = p.price;
+        }
+        value += it.shares * price;
+        base += it.shares * it.basis.unit;
+        counted += 1;
+      }
+      if (!counted || !(base > 0)) continue;
+      points.push({ date, value, base, pnl: value - base, rate: (value - base) / base, counted });
+    }
+    return points;
+  }
+
+  function itemPeriods(it, kind, windowStart) {
+    const out = new Map();
+    const shares = it.shares;
+    const b = it.basis;
+    // 有初始持仓日期：从起始日算。只有成本：不知道买入日，若别的持仓有初始日期，就从曲线起点（最早的初始日期）按当时价格算
+    const anchor = b.kind === "start" ? b.date : (windowStart || null);
+    const anchorPrice = b.kind === "start" ? b.unit : (anchor ? (priceAt(it.rows, anchor) || {}).price : null);
+    const rows = anchor ? it.rows.filter((r) => r.date > anchor) : it.rows.slice();
+    if (anchor) {
+      // 起始日所在周期：从起始价格算到该周期最后一个记录
+      const key = periodKey(kind, anchor);
+      const within = rows.filter((r) => periodKey(kind, r.date) === key);
+      if (within.length) {
+        const last = within[within.length - 1];
+        if (anchorPrice > 0) out.set(key, { pnl: shares * (last.price - anchorPrice), base: shares * anchorPrice, partial: false });
+      }
+    }
+    const keys = [...new Set(rows.map((r) => periodKey(kind, r.date)))].sort();
+    for (const key of keys) {
+      if (out.has(key)) continue;
+      const within = rows.filter((r) => periodKey(kind, r.date) === key);
+      const before = (anchor && anchorPrice > 0 ? [{ date: anchor, price: anchorPrice }] : []).concat(it.rows.filter((r) => r.date < within[0].date && (!anchor || r.date > anchor)));
+      const last = within[within.length - 1];
+      if (before.length) {
+        const prev = before[before.length - 1];
+        out.set(key, { pnl: shares * (last.price - prev.price), base: shares * prev.price });
+      } else if (b.kind === "cost" && key === keys[0]) {
+        // 只有成本、不知道买入日：最早一个周期从成本单价算起
+        out.set(key, { pnl: shares * last.price - shares * b.unit, base: shares * b.unit, fromCost: true });
+      }
+    }
+    return out;
+  }
+
+  function windowStartOf(items) {
+    const startDates = items.filter((it) => it.basis.kind === "start").map((it) => it.basis.date).sort();
+    return startDates.length ? startDates[0] : null;
+  }
+
+  function portfolioPeriods(items, kind) {
+    const totals = new Map();
+    const windowStart = windowStartOf(items);
+    for (const it of items) {
+      const m = itemPeriods(it, kind, windowStart);
+      for (const [key, v] of m) {
+        const t = totals.get(key) || { pnl: 0, base: 0, count: 0, fromCost: false };
+        t.pnl += v.pnl;
+        t.base += v.base;
+        t.count += 1;
+        if (v.fromCost) t.fromCost = true;
+        totals.set(key, t);
+      }
+    }
+    return [...totals.entries()].sort((a, b) => b[0].localeCompare(a[0]));
+  }
+
+  function curveSvg(points) {
+    const W = 354;
+    const H = 170;
+    const padL = 6;
+    const padR = 6;
+    const padT = 10;
+    const padB = 10;
+    const vals = points.map((p) => p.pnl);
+    let lo = Math.min(0, ...vals);
+    let hi = Math.max(0, ...vals);
+    if (hi - lo < 1e-9) { hi += 1; lo -= 1; }
+    const span = hi - lo;
+    hi += span * 0.08;
+    lo -= span * 0.08;
+    const x = (i) => padL + (points.length === 1 ? (W - padL - padR) / 2 : (i * (W - padL - padR)) / (points.length - 1));
+    const y = (v) => padT + ((hi - v) * (H - padT - padB)) / (hi - lo);
+    const zero = y(0);
+    const parts = [];
+    parts.push(`<line x1="${padL}" y1="${zero.toFixed(1)}" x2="${W - padR}" y2="${zero.toFixed(1)}" stroke="#cfcfcf" stroke-width="1" stroke-dasharray="3 3"/>`);
+    for (let i = 1; i < points.length; i++) {
+      const a = points[i - 1];
+      const c = points[i];
+      const segs = [];
+      if ((a.pnl >= 0 && c.pnl >= 0) || (a.pnl < 0 && c.pnl < 0)) {
+        segs.push([a.pnl, c.pnl, x(i - 1), y(a.pnl), x(i), y(c.pnl)]);
+      } else {
+        const t = a.pnl / (a.pnl - c.pnl);
+        const xm = x(i - 1) + (x(i) - x(i - 1)) * t;
+        segs.push([a.pnl, a.pnl, x(i - 1), y(a.pnl), xm, zero]);
+        segs.push([c.pnl, c.pnl, xm, zero, x(i), y(c.pnl)]);
+      }
+      for (const [v1, v2, x1, y1, x2, y2] of segs) {
+        const v = v1 !== 0 ? v1 : v2;
+        const color = v > 0 ? "#d42426" : v < 0 ? "#0b8a62" : "#8a8a8a";
+        parts.push(`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${color}" stroke-width="2.2" stroke-linecap="round"/>`);
+      }
+    }
+    const last = points[points.length - 1];
+    const lc = last.pnl > 0.005 ? "#d42426" : last.pnl < -0.005 ? "#0b8a62" : "#8a8a8a";
+    parts.push(`<circle cx="${x(points.length - 1).toFixed(1)}" cy="${y(last.pnl).toFixed(1)}" r="3.4" fill="${lc}"/>`);
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="收益曲线">${parts.join("")}</svg>`;
+  }
+
+  let returnsData = null;
+
+  function compactMoney(n) {
+    if (!Number.isFinite(n)) return "—";
+    if (prefs.masked) return "••••";
+    const v = Math.abs(n) < 0.005 ? 0 : n;
+    const a = Math.abs(v);
+    const sign = v > 0 ? "+" : v < 0 ? "-" : "";
+    if (a >= 100000000) return sign + (a / 100000000).toFixed(2) + "亿";
+    if (a >= 10000) return sign + (a / 10000).toFixed(a >= 100000 ? 1 : 2) + "万";
+    if (a >= 1000) return sign + a.toFixed(0);
+    return sign + a.toFixed(a >= 100 ? 1 : 2);
+  }
+
+  function gridCell(label, t, extraClass) {
+    if (!t) return `<div class="cell none ${extraClass || ""}"><span class="d">${esc(label)}</span><span class="a">无记录</span></div>`;
+    const rate = t.base > 0 ? t.pnl / t.base : null;
+    const cls = tone(t.pnl);
+    return `<div class="cell ${cls} ${extraClass || ""}" title="${esc(label)} ${signed(t.pnl)} ${pct(rate)}"><span class="d">${esc(label)}</span><span class="a">${compactMoney(t.pnl)}</span><span class="p">${pct(rate)}</span></div>`;
+  }
+
+  function daysInMonth(ym) {
+    return new Date(Date.UTC(+ym.slice(0, 4), +ym.slice(5, 7), 0)).getUTCDate();
+  }
+
+  function gridHtml(rows, kind) {
+    const map = new Map(rows);
+    const keys = rows.map(([k]) => k).sort();
+    const first = keys[0];
+    const last = keys[keys.length - 1];
+    if (kind === "day") {
+      // 按月排成日历，最新的月份在上面
+      const months = [];
+      let ym = last.slice(0, 7);
+      while (ym >= first.slice(0, 7) && months.length < 24) {
+        months.push(ym);
+        const y = +ym.slice(0, 4);
+        const m = +ym.slice(5, 7);
+        ym = m === 1 ? (y - 1) + "-12" : y + "-" + String(m - 1).padStart(2, "0");
+      }
+      return months.map((month) => {
+        const n = daysInMonth(month);
+        const lead = (weekdayOf(month + "-01") + 6) % 7;
+        let cells = ["一", "二", "三", "四", "五", "六", "日"].map((w) => `<div class="wd">${w}</div>`).join("");
+        for (let i = 0; i < lead; i++) cells += `<div class="cell blank"></div>`;
+        for (let d = 1; d <= n; d++) {
+          const date = month + "-" + String(d).padStart(2, "0");
+          const label = month.slice(5) + "-" + String(d).padStart(2, "0");
+          if (date < first || date > last) {
+            cells += `<div class="cell blank"><span class="d">${label}</span></div>`;
+          } else if (map.has(date)) {
+            cells += gridCell(label, map.get(date));
+          } else {
+            const wd = weekdayOf(date);
+            cells += `<div class="cell none"><span class="d">${label}</span><span class="a">${wd === 0 || wd === 6 ? "休市" : "无记录"}</span></div>`;
+          }
+        }
+        return `<div class="cal-month"><p class="cal-title">${month.slice(0, 4)}年${Number(month.slice(5))}月</p><div class="cal">${cells}</div></div>`;
+      }).join("");
+    }
+    if (kind === "week") {
+      let html = "";
+      let year = "";
+      for (let k = last; k >= first; k = shiftDate(k, -7)) {
+        if (k.slice(0, 4) !== year && shiftDate(k, 6).slice(0, 4) !== year) {
+          year = shiftDate(k, 6).slice(0, 4);
+          if (html) html += "</div>";
+          html += `<p class="cal-title" style="margin-top:12px">${year}年</p><div class="grid-cells week">`;
+        }
+        html += gridCell(k.slice(5) + "~" + shiftDate(k, 6).slice(5), map.get(k));
+      }
+      return html + "</div>";
+    }
+    if (kind === "month") {
+      let html = "";
+      for (let y = +last.slice(0, 4); y >= +first.slice(0, 4); y--) {
+        html += `<div class="grid-year"><p class="cal-title">${y}年</p><div class="grid-cells month">`;
+        for (let m = 1; m <= 12; m++) {
+          const key = y + "-" + String(m).padStart(2, "0");
+          if (key < first || key > last) html += `<div class="cell blank"><span class="d">${m}月</span></div>`;
+          else html += gridCell(m + "月", map.get(key));
+        }
+        html += "</div></div>";
+      }
+      return html;
+    }
+    let html = `<div class="grid-cells year">`;
+    for (let y = +last; y >= +first; y--) html += gridCell(y + "年", map.get(String(y)));
+    return html + "</div>";
+  }
+
+  async function loadReturns(force) {
+    if (returnsLoading) return;
+    if (!force && returnsData && Date.now() - returnsLoadedAt < 60 * 1000) {
+      renderReturns();
+      return;
+    }
+    returnsLoading = true;
+    if (!returnsData) $("curve").innerHTML = `<p class="note">正在读取历史价格和净值…</p>`;
+    try {
+      returnsData = await buildReturns();
+      returnsLoadedAt = Date.now();
+    } finally {
+      returnsLoading = false;
+    }
+    renderReturns();
+  }
+
+  function renderReturns() {
+    if (tab !== "returns") return;
+    const box = $("curve");
+    const notes = [];
+    $("ranges").querySelectorAll("[data-range]").forEach((b) => b.classList.toggle("sel", b.dataset.range === range));
+    $("periodTabs").querySelectorAll("[data-period]").forEach((b) => b.classList.toggle("sel", b.dataset.period === period));
+    $("viewSwitch").querySelectorAll("[data-view]").forEach((b) => b.classList.toggle("sel", b.dataset.view === periodView));
+    if (!holdings.length) {
+      $("retValue").textContent = "—";
+      $("retPnl").textContent = "";
+      box.innerHTML = `<p class="note">还没有持仓。先在「持仓」里添加。</p>`;
+      $("periodList").innerHTML = "";
+      $("returnsNote").textContent = "";
+      return;
+    }
+    if (!returnsData) return;
+    const { items, excluded } = returnsData;
+    const points = curvePoints(items);
+    const latest = points[points.length - 1];
+    if (latest) {
+      $("retLabel").textContent = "累计收益（" + latest.date + "）";
+      $("retValue").textContent = signed(latest.pnl);
+      $("retValue").className = tone(latest.pnl);
+      $("retPnl").className = "pnl " + tone(latest.pnl);
+      $("retPnl").textContent = pct(latest.rate) + "　市值 " + money(latest.value);
+    } else {
+      $("retLabel").textContent = "累计收益";
+      $("retValue").textContent = "—";
+      $("retValue").className = "";
+      $("retPnl").textContent = "";
+    }
+    let shown = points;
+    const r = RANGES.find(([k]) => k === range);
+    let rebased = false;
+    if (r && r[2] && points.length) {
+      const from = shiftDate(points[points.length - 1].date, -r[2]);
+      const inRange = points.filter((p) => p.date >= from);
+      const before = points.filter((p) => p.date < from).pop();
+      const anchor = before || inRange[0];
+      if (anchor) {
+        // 区间内的曲线：相对区间起点的收益变化
+        shown = (before ? [before] : []).concat(inRange).map((p) => ({ ...p, pnl: p.pnl - anchor.pnl }));
+        rebased = true;
+      }
+    }
+    if (shown.length < 2) {
+      box.innerHTML = `<p class="note">还没有足够记录画出收益曲线。</p>`;
+    } else {
+      box.innerHTML = curveSvg(shown) + `<div class="curve-foot"><span>${esc(shown[0].date)}</span><span>${rebased ? "虚线为 0（相对区间起点的变化）" : "虚线为 0"}</span><span>${esc(shown[shown.length - 1].date)}</span></div>`;
+    }
+
+    const rows = portfolioPeriods(items, period);
+    const gridMode = periodView === "grid";
+    $("periodList").hidden = gridMode;
+    $("periodGrid").hidden = !gridMode;
+    if (gridMode) $("periodGrid").innerHTML = rows.length ? gridHtml(rows, period) : `<p class="note">还没有足够记录。</p>`;
+    if (!rows.length) {
+      $("periodList").innerHTML = `<p class="note">还没有足够记录。</p>`;
+    } else {
+      const limit = period === "day" ? 30 : period === "week" ? 26 : 24;
+      $("periodList").innerHTML = rows.slice(0, limit).map(([key, t]) => `<div class="prow">
+        <div><b>${esc(periodLabel(period, key))}</b><small>${t.count} 只计入${t.fromCost ? " · 含按成本起算" : ""}</small></div>
+        <div class="r"><b class="${tone(t.pnl)}">${signed(t.pnl)}</b><small class="${tone(t.pnl)}">${pct(t.base > 0 ? t.pnl / t.base : null)}</small></div>
+      </div>`).join("");
+    }
+
+    const costOnly = items.filter((it) => it.basis.kind === "cost");
+    const started = items.filter((it) => it.basis.kind === "start");
+    if (started.length) notes.push(started.length + " 只按初始持仓日期起算：" + started.map((it) => (it.h.name || it.h.code) + "（" + it.basis.chosen + "）").join("、") + "。");
+    if (costOnly.length) notes.push(costOnly.length + " 只没有初始持仓日期，不知道买入日：累计收益按成本算（收益 = 当前份额 × 价格 − 成本）。" +
+      (windowStartOf(items) ? "各周期收益里，这部分从曲线起点 " + windowStartOf(items) + " 的价格算涨跌。" : "各周期收益从最早一条历史记录算起，最早一个周期按成本起算。") +
+      "如果中途买卖过，这部分只是估算。");
+    if (started.length && costOnly.length) notes.push("曲线从最早的初始持仓日期开始；更早已持有、但只有成本的持仓，从曲线起点按当时价格计入。");
+    for (const e of excluded) notes.push((e.h.name || e.h.code) + " 未计入：" + e.reason + "。");
+    notes.push("股票和场内基金按每日收盘价，场外基金按单位净值；分红、拆分未单独计入。" + (period === "week" ? "每周按周一开始算。" : ""));
+    $("returnsNote").innerHTML = notes.map((n) => `<div>${esc(n)}</div>`).join("");
+  }
+
+  // ---------- 定投 ----------
+  function planRecords(plan) {
+    return dca.records.filter((r) => r.planId === plan.id).sort((a, b) => a.date.localeCompare(b.date));
+  }
+
+  function recordPrice(rec, rows) {
+    if (Number(rec.price) > 0) return Number(rec.price);
+    const p = priceAt(rows, rec.date);
+    return p ? p.price : null;
+  }
+
+  const dcaSeries = {};
+
+  async function dcaRows(plan) {
+    const key = plan.type + ":" + plan.code;
+    const s = await seriesFor({ type: plan.type, code: plan.code });
+    dcaSeries[key] = s;
+    return s;
+  }
+
+  function planStats(plan) {
+    const recs = planRecords(plan);
+    const s = dcaSeries[plan.type + ":" + plan.code];
+    const rows = s ? s.rows : [];
+    let invested = 0;
+    let shares = 0;
+    let missing = 0;
+    for (const rec of recs) {
+      invested += Number(rec.amount);
+      const price = recordPrice(rec, rows);
+      if (price > 0) shares += Number(rec.amount) / price;
+      else missing += 1;
+    }
+    const q = quotes[plan.type + ":" + plan.code];
+    const current = q && q.ok && q.price > 0 ? q.price : (rows.length ? rows[rows.length - 1].price : null);
+    const value = current && !missing ? shares * current : null;
+    const pnl = value == null ? null : value - invested;
+    return { recs, invested, shares, missing, current, value, pnl, rate: pnl != null && invested > 0 ? pnl / invested : null, money: s && s.money };
+  }
+
+  function cycleText(plan) {
+    const amt = money(Number(plan.amount));
+    if (plan.cycle === "week") return "每周" + ["", "一", "二", "三", "四", "五", "六", "日"][Number(plan.day) || 1] + " · 每期 " + amt;
+    return "每月 " + (Number(plan.day) || 1) + " 日 · 每期 " + amt;
+  }
+
+  function renderDca() {
+    if (tab !== "dca") return;
+    const has = dca.plans.length > 0;
+    $("dcaSummary").hidden = !has;
+    $("dcaEmpty").hidden = has;
+    $("dcaAdd").hidden = !has;
+    if (!has) {
+      $("dcaList").innerHTML = "";
+      return;
+    }
+    let investedAll = 0;
+    let valueAll = 0;
+    let valued = 0;
+    const html = dca.plans.map((plan) => {
+      const st = planStats(plan);
+      investedAll += st.invested;
+      if (st.value != null) {
+        valueAll += st.value;
+        valued += 1;
+      }
+      let status;
+      if (!st.recs.length) status = "还没有定投记录";
+      else if (st.money) status = "货币基金不按净值估算盈亏";
+      else if (st.missing) status = st.missing + " 笔取不到当天" + priceWord(plan.type) + "，暂不算盈亏";
+      else if (st.value == null) status = "暂时取不到当前" + priceWord(plan.type);
+      else status = "当前市值 " + money(st.value);
+      const recs = st.recs.slice().reverse().slice(0, 5).map((r) => {
+        const price = recordPrice(r, (dcaSeries[plan.type + ":" + plan.code] || { rows: [] }).rows);
+        return `<div><span>${esc(r.date)} · 投入 ${money(Number(r.amount))}</span><span>${price > 0 ? priceWord(plan.type) + " " + priceText(price, plan.type) : "未取到" + priceWord(plan.type)}</span></div>`;
+      }).join("");
+      return `<div class="plan" data-plan="${esc(plan.id)}">
+        <div class="plan-head">
+          <div><b>${esc(plan.name || plan.code)}</b><small>${esc(TYPE_LABEL[plan.type])} ${esc(plan.code)} · ${esc(cycleText(plan))}</small><small>已投 ${st.recs.length} 次 · 累计投入 ${money(st.invested)}</small><small>${esc(status)}</small></div>
+          <div class="r"><b class="${tone(st.pnl)}">${st.pnl == null || !st.recs.length ? "—" : signed(st.pnl)}</b><small class="${tone(st.pnl)}">${st.rate == null ? "" : pct(st.rate)}</small></div>
+        </div>
+        ${recs ? `<div class="recs">${recs}</div>` : ""}
+        <div class="plan-actions">
+          <button type="button" data-rec="${esc(plan.id)}">记一笔</button>
+          <button type="button" class="ghost" data-editplan="${esc(plan.id)}">编辑</button>
+        </div>
+      </div>`;
+    }).join("");
+    $("dcaList").innerHTML = html;
+    $("dcaInvested").textContent = money(investedAll);
+    const anyRecords = dca.plans.some((p) => planRecords(p).length);
+    const pnl = valued && anyRecords ? valueAll - dca.plans.filter((p) => planStats(p).value != null).reduce((s, p) => s + planStats(p).invested, 0) : null;
+    const base = dca.plans.filter((p) => planStats(p).value != null).reduce((s, p) => s + planStats(p).invested, 0);
+    $("dcaPnl").className = "pnl " + tone(pnl);
+    $("dcaPnl").textContent = pnl == null ? "盈亏 —" : "盈亏 " + signed(pnl) + "   " + pct(base > 0 ? pnl / base : null) + (valued < dca.plans.length ? "   （" + (dca.plans.length - valued) + " 个计划未计入）" : "");
+    $("dcaValue").textContent = valued ? "定投部分当前市值 " + money(valueAll) : "";
+  }
+
+  async function loadDcaData() {
+    await Promise.all(dca.plans.map(async (plan) => {
+      const key = plan.type + ":" + plan.code;
+      if (!(quotes[key] && quotes[key].ok)) {
+        const q = await lookupQuote(plan.type, plan.code);
+        if (q && q.ok) quotes[key] = q;
+      }
+      await dcaRows(plan);
+    }));
+    saveQuotes();
+    renderDca();
+  }
+
+  function planForm(plan) {
+    const cycle = plan ? plan.cycle : "month";
+    const options = holdings.map((h) => `<option value="${esc(h.type + ":" + h.code)}"${plan && plan.type === h.type && plan.code === h.code ? " selected" : ""}>${esc(TYPE_LABEL[h.type])} ${esc(h.code)} ${esc(h.name || "")}</option>`).join("");
+    return `
+      ${holdings.length ? `<label for="planHolding">从持仓里选（可选）</label><select id="planHolding"><option value="">不选，下面自己填</option>${options}</select>` : ""}
+      <label for="planType">类型</label>
+      <select id="planType">
+        <option value="fund"${!plan || plan.type === "fund" ? " selected" : ""}>场外基金</option>
+        <option value="etf"${plan && plan.type === "etf" ? " selected" : ""}>场内基金 / ETF</option>
+        <option value="stock"${plan && plan.type === "stock" ? " selected" : ""}>股票</option>
+      </select>
+      <label for="planCode">代码</label>
+      <input id="planCode" inputmode="numeric" maxlength="6" value="${esc(plan ? plan.code : "")}" placeholder="6 位代码">
+      <label for="planAmount">每期金额（元）</label>
+      <input id="planAmount" type="number" step="any" min="0" value="${plan ? esc(plan.amount) : ""}" placeholder="例如 500">
+      <label for="planCycle">周期</label>
+      <select id="planCycle">
+        <option value="week"${cycle === "week" ? " selected" : ""}>每周</option>
+        <option value="month"${cycle === "month" ? " selected" : ""}>每月</option>
+      </select>
+      <label for="planDay" id="planDayLabel">${cycle === "week" ? "每周几（1 = 周一）" : "每月几号"}</label>
+      <input id="planDay" type="number" step="1" min="1" max="${cycle === "week" ? 7 : 28}" value="${plan ? esc(plan.day || 1) : "1"}">
+      ${plan ? '<button type="button" class="danger" id="removePlan">删除这个定投计划</button>' : ""}
+    `;
+  }
+
+  function openPlanEditor(id) {
+    const plan = dca.plans.find((p) => p.id === id) || null;
+    openSheet(plan ? "编辑定投计划" : "添加定投计划", planForm(plan), async () => {
+      const type = $("planType").value;
+      const code = $("planCode").value.trim();
+      const amount = Number($("planAmount").value);
+      const cycle = $("planCycle").value === "week" ? "week" : "month";
+      let day = Number($("planDay").value) || 1;
+      if (!TYPE_LABEL[type]) throw new Error("请选择类型");
+      if (!/^\d{6}$/.test(code)) throw new Error("请输入 6 位代码");
+      if (!(amount > 0)) throw new Error("请填写每期金额");
+      day = Math.min(Math.max(1, Math.round(day)), cycle === "week" ? 7 : 28);
+      const dup = dca.plans.find((p) => p.id !== id && p.type === type && p.code === code);
+      if (dup) throw new Error("这只已经有定投计划了");
+      let name = plan && plan.code === code && plan.type === type ? plan.name : "";
+      if (!name) {
+        const held = holdings.find((h) => h.type === type && h.code === code);
+        name = held ? held.name : "";
+      }
+      if (!name) {
+        const q = await lookupQuote(type, code);
+        if (q && q.ok) {
+          quotes[type + ":" + code] = q;
+          name = q.name;
+        }
+      }
+      const record = { id: id || uid(), type, code, name: name || code, amount, cycle, day };
+      if (plan) dca.plans = dca.plans.map((p) => p.id === id ? record : p);
+      else dca.plans.push(record);
+      saveDca();
+      closeSheet();
+      renderDca();
+      loadDcaData();
+    }, plan ? "保存" : "添加");
+    if ($("planHolding")) {
+      $("planHolding").onchange = () => {
+        const v = $("planHolding").value;
+        if (!v) return;
+        const [type, code] = v.split(":");
+        $("planType").value = type;
+        $("planCode").value = code;
+      };
+    }
+    $("planCycle").onchange = () => {
+      const week = $("planCycle").value === "week";
+      $("planDayLabel").textContent = week ? "每周几（1 = 周一）" : "每月几号";
+      $("planDay").max = week ? 7 : 28;
+    };
+    if (plan) {
+      $("removePlan").onclick = () => {
+        dca.plans = dca.plans.filter((p) => p.id !== plan.id);
+        dca.records = dca.records.filter((r) => r.planId !== plan.id);
+        saveDca();
+        closeSheet();
+        renderDca();
+      };
+    }
+  }
+
+  function openRecord(planId, recId) {
+    const plan = dca.plans.find((p) => p.id === planId);
+    if (!plan) return;
+    const rec = recId ? dca.records.find((r) => r.id === recId) : null;
+    openSheet(rec ? "修改定投记录" : "记一笔定投", `
+      <p class="hint">${esc(plan.name || plan.code)} · ${esc(TYPE_LABEL[plan.type])} ${esc(plan.code)}</p>
+      <label for="recDate">定投日期</label>
+      <input id="recDate" type="date" value="${esc(rec ? rec.date : beijingNow().date)}" max="${beijingNow().date}">
+      <label for="recAmount">投入金额（元）</label>
+      <input id="recAmount" type="number" step="any" min="0" value="${esc(rec ? rec.amount : plan.amount)}">
+      <label for="recPrice">成交${priceWord(plan.type)}（可不填）</label>
+      <input id="recPrice" type="number" step="any" min="0" value="${rec && rec.price ? esc(rec.price) : ""}" placeholder="不填则用当天的${priceWord(plan.type)}">
+      ${rec ? '<button type="button" class="danger" id="removeRec">删除这笔记录</button>' : ""}
+    `, async () => {
+      const date = $("recDate").value;
+      const amount = Number($("recAmount").value);
+      const priceTextValue = $("recPrice").value.trim();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error("请选择定投日期");
+      if (date > beijingNow().date) throw new Error("定投日期不能晚于今天");
+      if (!(amount > 0)) throw new Error("请填写投入金额");
+      const record = { id: rec ? rec.id : uid(), planId: plan.id, date, amount };
+      if (priceTextValue !== "") {
+        if (!(Number(priceTextValue) > 0)) throw new Error("成交价格无效");
+        record.price = Number(priceTextValue);
+      }
+      if (rec) dca.records = dca.records.map((r) => r.id === rec.id ? record : r);
+      else dca.records.push(record);
+      saveDca();
+      closeSheet();
+      renderDca();
+      loadDcaData();
+    }, "保存");
+    if (rec) {
+      $("removeRec").onclick = () => {
+        dca.records = dca.records.filter((r) => r.id !== rec.id);
+        saveDca();
+        closeSheet();
+        renderDca();
+      };
+    }
+  }
+
+  // ---------- 分区切换 ----------
+  function showTab(next) {
+    tab = next;
+    $("viewHoldings").hidden = tab !== "holdings";
+    $("viewReturns").hidden = tab !== "returns";
+    $("viewDca").hidden = tab !== "dca";
+    $("pageTitle").textContent = tab === "holdings" ? "持仓" : tab === "returns" ? "收益" : "定投";
+    $("addBtn").hidden = false;
+    $("addBtn").textContent = tab === "dca" ? "添加计划" : "添加";
+    if (tab === "returns") $("addBtn").hidden = true;
+    $("tabs").querySelectorAll("[data-tab]").forEach((b) => b.classList.toggle("sel", b.dataset.tab === tab));
+    window.scrollTo(0, 0);
+    if (tab === "returns") loadReturns();
+    if (tab === "dca") {
+      renderDca();
+      loadDcaData();
+    }
+  }
+
+  function bind() {
+    $("refresh").onclick = () => refreshQuotes();
+    $("menuBtn").onclick = openMenu;
+    $("addBtn").onclick = () => tab === "dca" ? openPlanEditor() : openEditor();
+    $("dcaAdd").onclick = () => openPlanEditor();
+    $("dcaEmptyAdd").onclick = () => openPlanEditor();
+    $("tabs").addEventListener("click", (event) => {
+      const button = event.target.closest("[data-tab]");
+      if (button) showTab(button.dataset.tab);
+    });
+    $("ranges").addEventListener("click", (event) => {
+      const button = event.target.closest("[data-range]");
+      if (!button) return;
+      range = button.dataset.range;
+      renderReturns();
+    });
+    $("periodTabs").addEventListener("click", (event) => {
+      const button = event.target.closest("[data-period]");
+      if (!button) return;
+      period = button.dataset.period;
+      renderReturns();
+    });
+    $("viewSwitch").addEventListener("click", (event) => {
+      const button = event.target.closest("[data-view]");
+      if (!button) return;
+      periodView = button.dataset.view;
+      renderReturns();
+    });
+    $("dcaList").addEventListener("click", (event) => {
+      const rec = event.target.closest("[data-rec]");
+      if (rec) return openRecord(rec.dataset.rec);
+      const edit = event.target.closest("[data-editplan]");
+      if (edit) openPlanEditor(edit.dataset.editplan);
+    });
+    $("emptyAdd").onclick = () => openEditor();
+    $("emptyImport").onclick = openImport;
+    $("closeSheet").onclick = closeSheet;
+    listEl.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-id]");
+      if (button) openEditor(button.dataset.id);
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) refreshQuotes();
+    });
+    setInterval(() => {
+      if (!document.hidden) refreshQuotes();
+    }, 20000);
+  }
+
+  function hideSplash() {
+    splash.classList.add("hide");
+    setTimeout(() => splash.remove(), 320);
+  }
+
+  bind();
+  render();
+  refreshQuotes();
+  setTimeout(hideSplash, 850);
+  if ("serviceWorker" in navigator) {
+    Promise.resolve().catch(() => {});
+  }
+})();
+
+</script>
+</body>
+</html>
