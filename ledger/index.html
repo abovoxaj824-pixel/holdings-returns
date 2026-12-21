@@ -349,6 +349,10 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 .market-head .label { margin: 0; }
 .wl-add { min-height: 32px; padding: 4px 14px; border-radius: 16px; background: var(--soft); font-size: 14px; font-weight: 600; }
 .qrow { cursor: pointer; }
+.qswipe { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); touch-action: pan-y; }
+.qswipe .qrow { position: relative; z-index: 1; background: var(--bg); border-bottom: 0; transition: transform .18s ease; }
+.qswipe .qdel { position: absolute; left: 8px; top: 8px; bottom: 8px; width: 62px; border-radius: 14px; background: #e5484d; color: #fff; font-size: 15px; font-weight: 600; }
+.market-empty { padding: 40px 0; text-align: center; color: var(--sub); font-size: 14px; line-height: 1.7; }
 .qrow .qn .mk.cn { background: #d9534f; }
 .qrow .qn .mk.sz { background: #3b82c4; }
 .wl-search { display: flex; gap: 8px; margin-top: 6px; }
@@ -2568,20 +2572,22 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
       const sym = item.sym;
       const d = marketData[sym];
       const tag = marketTag(sym);
-      const head = (idx === MARKET_LIST.length && item.custom) ? '<p class="label" style="margin-top:18px">自选</p>' : "";
+      const head = (item.custom && (idx === 0 || !items[idx - 1].custom)) ? '<p class="label" style="margin-top:18px">自选</p>' : "";
       const left = (extra) => '<div class="qn"><b>' + esc(item.label) + '</b><div class="meta"><span class="mk ' + tag.cls + '">' + tag.text + '</span><span>' + esc(item.code) + '</span></div>' + (extra || "") + '</div>';
       const spark = '<div class="qs">' + sparkSvg(sym, d && d.ok ? d : null) + '</div>';
-      const open = ' data-sym="' + esc(sym) + '" role="button" tabindex="0"';
+      const open = ' class="qrow" data-sym="' + esc(sym) + '" role="button" tabindex="0"';
+      const wrap = (inner) => head + '<div class="qswipe" data-swipe="' + esc(sym) + '"><button type="button" class="qdel" data-mdel="' + esc(sym) + '" tabindex="-1" aria-label="从行情中删除 ' + esc(item.label) + '">删除</button>' + inner + '</div>';
       if (!d) {
-        return head + '<div class="qrow"' + open + '>' + left(marketLoading ? '<div class="fail">正在获取…</div>' : "") + spark + '<div class="qr"><span class="chip">—</span><small>—</small></div></div>';
+        return wrap('<div' + open + '>' + left(marketLoading ? '<div class="fail">正在获取…</div>' : "") + spark + '<div class="qr"><span class="chip">—</span><small>—</small></div></div>');
       }
       if (!d.ok) {
-        return head + '<div class="qrow"' + open + '>' + left('<div class="fail">暂时取不到行情</div>') + spark + '<div class="qr"><span class="chip">—</span><small>—</small></div></div>';
+        return wrap('<div' + open + '>' + left('<div class="fail">暂时取不到行情</div>') + spark + '<div class="qr"><span class="chip">—</span><small>—</small></div></div>');
       }
       const cls = tonePct(d.pct);
-      return head + '<div class="qrow"' + open + '>' + left(d.stale ? '<div class="fail">上次行情</div>' : "") + spark +
-        '<div class="qr"><span class="chip ' + cls + '">' + pct(d.pct) + '</span><small>' + fmtPrice(sym, d.price) + '</small></div></div>';
-    }).join("");
+      return wrap('<div' + open + '>' + left(d.stale ? '<div class="fail">上次行情</div>' : "") + spark +
+        '<div class="qr"><span class="chip ' + cls + '">' + pct(d.pct) + '</span><small>' + fmtPrice(sym, d.price) + '</small></div></div>');
+    }).join("") || '<p class="market-empty">行情列表是空的。<br>点右上角「＋ 添加股票」可以重新添加。</p>';
+    applySwipeOpen();
     const syms = items.map((x) => x.sym);
     const any = syms.some((sym) => marketData[sym] && marketData[sym].ok);
     const times = syms.map((sym) => marketData[sym] && marketData[sym].ok && marketData[sym].time).filter(Boolean);
@@ -2594,7 +2600,7 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
       ? "美股 " + (usTime || "—") + "（美东时间），A 股 " + (cnRaw ? quoteTimeText("sh", cnRaw).replace("（北京时间）", "") : "—") + "（北京时间）"
       : (times[0] || "—") + "（美东时间）";
     $("marketNote").textContent = (marketLoading ? "正在更新… · " : "") +
-      (any ? "来源：腾讯行情。走势为当日分时" + (trendDates.length ? "（" + trendDates.join("、") + "）" : "") + "，虚线为昨收。点一行可看详情。数据时间 " + timeText + "。" :
+      (any ? "来源：腾讯行情。走势为当日分时" + (trendDates.length ? "（" + trendDates.join("、") + "）" : "") + "，虚线为昨收。点一行可看详情，在一行上向右滑动可删除。数据时间 " + timeText + "。" :
         marketLoading ? "" : "暂时取不到行情，点右上角「刷新」可重试。");
   }
 
@@ -2638,10 +2644,33 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
     try { localStorage.setItem(WATCH_STORE, JSON.stringify(watchlist)); } catch {}
   }
 
+  // 已删除的默认项（原来的 8 项）单独记录，刷新后不再显示
+  const HIDDEN_STORE = "shera.market.hidden.v1";
+  let hiddenDefaults = loadHiddenDefaults();
+
+  function loadHiddenDefaults() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(HIDDEN_STORE) || "[]");
+      if (!Array.isArray(raw)) return [];
+      const all = new Set(MARKET_LIST.map((x) => x[0].toLowerCase()));
+      return raw.filter((x) => typeof x === "string" && all.has(x.toLowerCase()));
+    } catch {
+      return [];
+    }
+  }
+
+  function saveHiddenDefaults() {
+    try { localStorage.setItem(HIDDEN_STORE, JSON.stringify(hiddenDefaults)); } catch {}
+  }
+
+  function isHiddenDefault(sym) {
+    return hiddenDefaults.some((x) => x.toLowerCase() === String(sym).toLowerCase());
+  }
+
   function allMarketItems() {
-    const base = MARKET_LIST.map(([sym, label, code]) => ({ sym, label, code, custom: false }));
-    const seen = new Set(base.map((x) => x.sym));
-    const extra = watchlist.filter((x) => !seen.has(x.sym)).map((x) => ({ ...x, custom: true }));
+    const base = MARKET_LIST.filter(([sym]) => !isHiddenDefault(sym)).map(([sym, label, code]) => ({ sym, label, code, custom: false }));
+    const seen = new Set(MARKET_LIST.map((x) => x[0].toLowerCase()));
+    const extra = watchlist.filter((x) => !seen.has(x.sym.toLowerCase())).map((x) => ({ ...x, custom: true }));
     return base.concat(extra);
   }
 
@@ -2923,6 +2952,17 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
     const reason = restrictionReason(c, quoteName || c.label);
     if (reason) { wlSetMsg((quoteName || c.label) + "（" + c.code + "）是" + reason.replace("，不加入", "") + "，按你的设置不加入行情。", "bad"); return; }
     if (inList(c.sym)) { wlSetMsg((quoteName || c.label) + " 已经在行情列表里，不用重复添加", "bad"); return; }
+    const def = MARKET_LIST.find(([s]) => s.toLowerCase() === c.sym.toLowerCase());
+    if (def) {
+      // 删掉的默认项：恢复到原来的位置
+      hiddenDefaults = hiddenDefaults.filter((x) => x.toLowerCase() !== def[0].toLowerCase());
+      saveHiddenDefaults();
+      marketData[def[0]] = quote;
+      renderWlResults();
+      wlSetMsg("已加入：" + def[1] + "（" + def[2] + "）", "ok");
+      loadMarket(true);
+      return;
+    }
     const label = c.kind === "us" ? (quoteName || c.label) : (c.label || quoteName);
     watchlist.push({ sym: c.sym, label: label || c.code, code: c.code, ksym: c.ksym || quote.ksym || "" });
     saveWatchlist();
@@ -3067,7 +3107,7 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
     }
     if (legend) html += '<div class="dt-legend"><span>' + esc(legend) + '</span></div>';
     html += '<p class="dt-note">来源：腾讯行情（qt.gtimg.cn）' + (detailMode === "minute" ? "，分时来自腾讯分时接口" : "，K 线来自腾讯 K 线接口") + '。<br>数据时间 ' + (ok ? esc(quoteTimeText(sym, d.time)) : "—") + (detailLoading ? " · 正在更新…" : "") + '</p>';
-    if (item.custom) html += '<button type="button" class="dt-del" id="dtDelete">从行情中删除</button>';
+    html += '<button type="button" class="dt-del" id="dtDelete">从行情中删除</button>';
     $("dtBody").innerHTML = html;
   }
 
@@ -3140,17 +3180,94 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
   }
 
   function deleteWatch(sym) {
-    const item = watchlist.find((x) => x.sym === sym);
-    if (!item) return;
-    if (!window.confirm("从行情中删除 " + item.label + "（" + item.code + "）？")) return;
-    watchlist = watchlist.filter((x) => x.sym !== sym);
-    saveWatchlist();
-    closeDetail();
+    const item = findItem(sym);
+    if (!item) return false;
+    if (!window.confirm("从行情中删除 " + item.label + "（" + item.code + "）？")) return false;
+    if (item.custom) {
+      watchlist = watchlist.filter((x) => x.sym !== sym);
+      saveWatchlist();
+    } else {
+      if (!isHiddenDefault(sym)) hiddenDefaults.push(item.sym);
+      saveHiddenDefaults();
+    }
+    if (detailSym === sym) closeDetail();
     renderMarket();
+    return true;
+  }
+
+  // ---------- 右滑露出删除键 ----------
+  const SWIPE_W = 76;
+  let swipeOpenSym = null;
+  let swipeTrack = null;
+  let swipeSuppressClick = false;
+
+  function applySwipeOpen() {
+    const boxes = document.querySelectorAll("#marketList .qswipe");
+    let found = false;
+    boxes.forEach((box) => {
+      const on = !!swipeOpenSym && box.dataset.swipe === swipeOpenSym;
+      if (on) found = true;
+      box.classList.toggle("open", on);
+      const row = box.querySelector(".qrow");
+      if (row) { row.style.transition = ""; row.style.transform = on ? "translateX(" + SWIPE_W + "px)" : ""; }
+      const btn = box.querySelector(".qdel");
+      if (btn) btn.tabIndex = on ? 0 : -1;
+    });
+    if (!found) swipeOpenSym = null;
+  }
+
+  function setSwipeOpen(sym) {
+    swipeOpenSym = sym || null;
+    applySwipeOpen();
+  }
+
+  function bindSwipe() {
+    const list = $("marketList");
+    list.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      if (e.target.closest("[data-mdel]")) return;
+      const box = e.target.closest(".qswipe");
+      if (!box) return;
+      swipeTrack = { box, id: e.pointerId, x: e.clientX, y: e.clientY, off: 0, moved: false, horiz: null, wasOpen: box.dataset.swipe === swipeOpenSym };
+    });
+    list.addEventListener("pointermove", (e) => {
+      const t = swipeTrack;
+      if (!t || e.pointerId !== t.id) return;
+      const dx = e.clientX - t.x, dy = e.clientY - t.y;
+      if (t.horiz === null) {
+        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+        t.horiz = Math.abs(dx) > Math.abs(dy) * 1.2;
+        if (!t.horiz) { swipeTrack = null; return; }
+        try { t.box.setPointerCapture(e.pointerId); } catch {}
+      }
+      t.moved = true;
+      let x = (t.wasOpen ? SWIPE_W : 0) + dx;
+      x = Math.max(0, Math.min(SWIPE_W + 20, x));
+      t.off = x;
+      const row = t.box.querySelector(".qrow");
+      row.style.transition = "none";
+      row.style.transform = "translateX(" + x + "px)";
+      if (e.cancelable) e.preventDefault();
+    });
+    const end = (e) => {
+      const t = swipeTrack;
+      if (!t || (e && e.pointerId !== undefined && e.pointerId !== t.id)) return;
+      swipeTrack = null;
+      if (!t.moved) return;
+      const open = t.off >= SWIPE_W * 0.45;
+      if (open) setSwipeOpen(t.box.dataset.swipe);
+      else if (t.wasOpen) setSwipeOpen(null);
+      else applySwipeOpen();
+      swipeSuppressClick = true;
+      setTimeout(() => { swipeSuppressClick = false; }, 400);
+    };
+    list.addEventListener("pointerup", end);
+    list.addEventListener("pointercancel", end);
   }
 
   function bindWatchlist() {
     $("marketAdd").onclick = openWatchAdd;
+    bindSwipe();
     $("wlClose").onclick = () => $("wlSheet").close();
     $("wlSearchBtn").onclick = wlSearch;
     $("wlInput").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); wlSearch(); } });
@@ -3159,8 +3276,22 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
       if (b) wlPick(Number(b.dataset.wl));
     });
     $("marketList").addEventListener("click", (e) => {
+      if (swipeSuppressClick) { swipeSuppressClick = false; return; }
+      const del = e.target.closest("[data-mdel]");
+      if (del) {
+        e.stopPropagation();
+        if (swipeOpenSym !== del.dataset.mdel) return;
+        if (deleteWatch(del.dataset.mdel)) swipeOpenSym = null;
+        applySwipeOpen();
+        return;
+      }
+      // 有一行已露出删除键时，点任意一行只收起删除键，不进详情
+      if (swipeOpenSym) { setSwipeOpen(null); return; }
       const row = e.target.closest("[data-sym]");
       if (row) openDetail(row.dataset.sym);
+    });
+    document.addEventListener("click", (e) => {
+      if (swipeOpenSym && !e.target.closest("#marketList")) setSwipeOpen(null);
     });
     $("dtBack").onclick = closeDetail;
     $("dtRefresh").onclick = () => loadDetail(true);
