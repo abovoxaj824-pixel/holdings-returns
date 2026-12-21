@@ -399,6 +399,35 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 .dt-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 6px; color: var(--sub); font-size: 12px; font-variant-numeric: tabular-nums; }
 .dt-note { margin-top: 12px; color: var(--sub); font-size: 12px; line-height: 1.6; }
 .dt-del { width: 100%; margin-top: 18px; min-height: 44px; border-radius: 22px; background: var(--soft); color: var(--pos); font-weight: 600; }
+  .sess3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+  .sess3 .sc { background: var(--soft); border-radius: 12px; padding: 9px 8px 8px; min-width: 0; border: 1.5px solid transparent; }
+  .sess3 .sc.on { border-color: #1c1c1e; background: #fff; }
+  .sess3 .sh { font-size: 12px; color: var(--sub); display: flex; align-items: center; gap: 4px; }
+  .sess3 .sh i, .auction .ah i, .ob .ah i { font-style: normal; font-size: 10px; color: #fff; background: #1c1c1e; border-radius: 4px; padding: 0 4px; }
+  .sess3 b { display: block; font-size: 17px; font-weight: 700; margin-top: 3px; font-variant-numeric: tabular-nums; }
+  .sess3 b.na, .auction b.na { color: var(--sub); font-weight: 600; }
+  .sess3 span { display: block; font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .sess3 small { display: block; font-size: 10px; color: var(--sub); margin-top: 2px; line-height: 1.3; }
+  .sess-note { color: var(--sub); font-size: 11px; line-height: 1.5; margin: 6px 2px 0; }
+  .auction, .ob { margin-top: 14px; background: var(--soft); border-radius: 14px; padding: 10px 12px; }
+  .auction .ah, .ob .ah { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; margin-bottom: 4px; gap: 8px; }
+  .ob .ah i { background: none; color: var(--sub); font-weight: 400; padding: 0; font-size: 11px; }
+  .auction .ah i { background: #e5e5ea; color: #3a3a3c; font-weight: 500; padding: 1px 6px; }
+  .auction .ar { display: grid; grid-template-columns: minmax(0,1.3fr) auto minmax(0,1.2fr); gap: 2px 8px; align-items: baseline; padding: 7px 0; border-top: 1px solid var(--line); }
+  .auction .ar span { font-size: 13px; }
+  .auction .ar b { font-size: 16px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .auction .ar small { font-size: 12px; text-align: right; font-variant-numeric: tabular-nums; }
+  .auction .ar small.tm { grid-column: 1 / -1; text-align: left; color: var(--sub); font-size: 11px; }
+  .auction .ar.live span { font-weight: 600; }
+  .ob-g { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+  .ob-r { display: grid; grid-template-columns: 30px 1fr auto; gap: 6px; align-items: baseline; padding: 3px 0; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .ob-r span { color: var(--sub); font-size: 12px; }
+  .ob-r b { font-weight: 600; }
+  .ob-r em { font-style: normal; color: var(--sub); font-size: 12px; }
+  .ob-f { color: var(--sub); font-size: 11px; margin-top: 2px; text-align: right; }
+  .dt-price .sess-tag { font-size: 12px; color: #fff; background: #1c1c1e; border-radius: 5px; padding: 1px 6px; align-self: center; }
+  .qrow .qr .sl { display: inline-block; margin-top: 4px; font-size: 10px; color: var(--sub); border: 1px solid #d1d1d6; border-radius: 4px; padding: 0 4px; line-height: 15px; }
+  .qrow .qr small.reg { margin-top: 2px; font-size: 11px; }
 </style>
 </head>
 <body>
@@ -2499,6 +2528,8 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
       const rows = node && Array.isArray(node.data) ? node.data : [];
       const prices = rows.map((line) => Number(String(line).split(" ")[1])).filter((v) => v > 0);
       const date = String((node && node.date) || "");
+      const pan = parsePan(json && json.data && json.data[sym] && json.data[sym].pandata);
+      if (pan) sessionPan[sym] = pan;
       return prices.length >= 2 ? { prices, date } : null;
     } catch {
       return null;
@@ -2584,6 +2615,19 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
         return wrap('<div' + open + '>' + left('<div class="fail">暂时取不到行情</div>') + spark + '<div class="qr"><span class="chip">—</span><small>—</small></div></div>');
       }
       const cls = tonePct(d.pct);
+      if (sym.startsWith("us")) {
+        const sess = usSessionNow();
+        if (sess === "before" || sess === "after") {
+          const pan = sessionPan[sym];
+          if (panIsCurrent(pan, sess)) {
+            const pcls = tonePct(pan.pct);
+            return wrap('<div' + open + '>' + left(d.stale ? '<div class="fail">上次行情</div>' : "") + spark +
+              '<div class="qr"><span class="chip ' + pcls + '">' + pct(pan.pct) + '</span><small>' + fmtPrice(sym, pan.last) + '</small><span class="sl">' + panTagText(sess) + '</span></div></div>');
+          }
+          return wrap('<div' + open + '>' + left(d.stale ? '<div class="fail">上次行情</div>' : "") + spark +
+            '<div class="qr"><span class="chip">暂无</span><span class="sl">' + panTagText(sess) + '</span><small class="reg">收盘 ' + fmtPrice(sym, d.price) + '</small></div></div>');
+        }
+      }
       return wrap('<div' + open + '>' + left(d.stale ? '<div class="fail">上次行情</div>' : "") + spark +
         '<div class="qr"><span class="chip ' + cls + '">' + pct(d.pct) + '</span><small>' + fmtPrice(sym, d.price) + '</small></div></div>');
     }).join("") || '<p class="market-empty">行情列表是空的。<br>点右上角「＋ 添加股票」可以重新添加。</p>';
@@ -2599,7 +2643,9 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
     const timeText = hasCN
       ? "美股 " + (usTime || "—") + "（美东时间），A 股 " + (cnRaw ? quoteTimeText("sh", cnRaw).replace("（北京时间）", "") : "—") + "（北京时间）"
       : (times[0] || "—") + "（美东时间）";
-    $("marketNote").textContent = (marketLoading ? "正在更新… · " : "") +
+    const usSess = usSessionNow();
+    const sessNote = usSess === "before" || usSess === "after" ? "现在是美股" + usSessionText(usSess) + "时段，标有「" + usSessionText(usSess) + "」的是" + usSessionText(usSess) + "实时涨跌" + (usSess === "before" ? "（盘前价时间见详情）" : "（盘后价时间见详情）") + "，显示「暂无」的是腾讯没有提供该时段价格，下面的收盘价是上一交易日的。" : "";
+    $("marketNote").textContent = (marketLoading ? "正在更新… · " : "") + sessNote +
       (any ? "来源：腾讯行情。走势为当日分时" + (trendDates.length ? "（" + trendDates.join("、") + "）" : "") + "，虚线为昨收。点一行可看详情，在一行上向右滑动可删除。数据时间 " + timeText + "。" :
         marketLoading ? "" : "暂时取不到行情，点右上角「刷新」可重试。");
   }
@@ -2718,6 +2764,8 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
       amount: amount > 0 ? amount : null,
       time: String(f[30] || ""),
       ksym: us && suffix ? "us" + suffix : sym,
+      bids: [0, 1, 2, 3, 4].map((i) => ({ p: num(f[9 + i * 2]), v: num(f[10 + i * 2]) })),
+      asks: [0, 1, 2, 3, 4].map((i) => ({ p: num(f[19 + i * 2]), v: num(f[20 + i * 2]) })),
       fetchedAt: Date.now()
     };
   }
@@ -3058,6 +3106,256 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
     return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="K 线图">' + g + '</svg>';
   }
 
+  // ---------- 交易时段：美股盘前/盘后、A 股集合竞价、买卖盘口 ----------
+  // 美股盘前/盘后最新价来自腾讯美股分时接口 UsMinute 返回的 pandata（tag=before 盘前，tag=after 盘后）。
+  // A 股开盘/收盘集合竞价的成交来自腾讯成交明细 stock.gtimg.cn（09:25 前后的第一笔 = 开盘竞价成交，15:00 前后的一笔 = 收盘竞价成交）。
+  const sessionPan = {};
+  const auctionData = {};
+  const auctionLoading = {};
+
+  function nyNow() {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "America/New_York",
+      year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", weekday: "short", hourCycle: "h23"
+    }).formatToParts(new Date());
+    const get = (type) => parts.find((p) => p.type === type).value;
+    return { date: get("year") + "-" + get("month") + "-" + get("day"), hm: get("hour") + ":" + get("minute"), weekday: get("weekday") };
+  }
+
+  // 按美东时钟判断当前时段：before 盘前 04:00–09:30，regular 盘中 09:30–16:00，after 盘后 16:00–20:00，其余 closed
+  function usSessionNow() {
+    const n = nyNow();
+    if (n.weekday === "Sat" || n.weekday === "Sun") return "closed";
+    if (n.hm >= "04:00" && n.hm < "09:30") return "before";
+    if (n.hm >= "09:30" && n.hm < "16:00") return "regular";
+    if (n.hm >= "16:00" && n.hm < "20:00") return "after";
+    return "closed";
+  }
+
+  // A 股阶段：pre 开盘集合竞价 09:15–09:25，open 连续竞价，closeauction 收盘集合竞价 14:57–15:00，closed 其他
+  function cnPhaseNow() {
+    const n = beijingNow();
+    if (["Sat", "Sun"].includes(n.weekday)) return "closed";
+    if (n.hm >= "09:15" && n.hm < "09:25") return "pre";
+    if (n.hm >= "09:25" && n.hm < "09:30") return "preopen";
+    if ((n.hm >= "09:30" && n.hm < "11:30") || (n.hm >= "13:00" && n.hm < "14:57")) return "open";
+    if (n.hm >= "11:30" && n.hm < "13:00") return "break";
+    if (n.hm >= "14:57" && n.hm < "15:00") return "closeauction";
+    return "closed";
+  }
+
+  function parsePan(p) {
+    if (!p || typeof p !== "object") return null;
+    const last = num(p.last);
+    const tag = String(p.tag || "");
+    if (!(last > 0) || (tag !== "before" && tag !== "after")) return { none: true };
+    return {
+      none: false,
+      last,
+      tag,
+      change: num(p.netchange),
+      pct: num(p.pct) !== null ? num(p.pct) / 100 : null,
+      volume: num(p.volume),
+      time: String(p.time || ""),
+      season: String(p.season || ""),
+      at: Date.now()
+    };
+  }
+
+  // 盘前/盘后数据是否属于“当前”这一时段：时段标签一致，且数据日期是美东今天
+  function panIsCurrent(pan, session) {
+    if (!pan || pan.none) return false;
+    if (pan.tag !== session) return false;
+    return pan.time.slice(0, 10) === nyNow().date;
+  }
+
+  function panTagText(tag) {
+    return tag === "before" ? "盘前" : tag === "after" ? "盘后" : "";
+  }
+
+  function usSessionText(s) {
+    return s === "before" ? "盘前" : s === "regular" ? "盘中" : s === "after" ? "盘后" : "休市";
+  }
+
+  function loadGtimgVar(url, varName) {
+    return new Promise((resolve) => {
+      const script = document.createElement("script");
+      let done = false;
+      const timer = setTimeout(() => finish(null), 8000);
+      function finish(v) {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        script.remove();
+        resolve(v);
+      }
+      try { window[varName] = undefined; } catch {}
+      script.charset = "GBK";
+      script.src = url + (url.includes("?") ? "&" : "?") + "_=" + Date.now();
+      script.onload = () => finish(window[varName] === undefined ? null : window[varName]);
+      script.onerror = () => finish(null);
+      document.head.appendChild(script);
+    });
+  }
+
+  function parseTicks(v) {
+    if (!Array.isArray(v) || typeof v[1] !== "string") return [];
+    return v[1].split("|").filter(Boolean).map((x) => {
+      const p = x.split("/");
+      return { time: p[1] || "", price: Number(p[2]), vol: Number(p[4]), amount: Number(p[5]) };
+    }).filter((t) => /^\d{2}:\d{2}/.test(t.time) && t.price > 0);
+  }
+
+  async function fetchAuction(sym) {
+    const base = "https://stock.gtimg.cn/data/index.php?appn=detail";
+    const tl = await loadGtimgVar(base + "&action=timeline&c=" + sym, "v_detail_time_" + sym);
+    const date = Array.isArray(tl) ? String(tl[0] || "") : "";
+    const segs = Array.isArray(tl) && typeof tl[1] === "string" && tl[1] ? tl[1].split("|") : [];
+    const first = parseTicks(await loadGtimgVar(base + "&action=data&c=" + sym + "&p=0", "v_detail_data_" + sym));
+    let openTick = null;
+    if (first.length && first[0].time < "09:30:00") openTick = first[0];
+    let closeTick = null;
+    const lastSeg = segs.length ? segs[segs.length - 1] : "";
+    if (lastSeg && lastSeg.slice(-8) >= "14:59:00") {
+      for (const p of [segs.length - 1, segs.length]) {
+        const rows = parseTicks(await loadGtimgVar(base + "&action=data&c=" + sym + "&p=" + p, "v_detail_data_" + sym));
+        const hit = rows.find((t) => t.time >= "14:59:00" && t.time < "15:01:30");
+        if (hit) { closeTick = hit; break; }
+        if (!rows.length) break;
+      }
+    }
+    return { date, openTick, closeTick, hasTicks: first.length > 0, at: Date.now() };
+  }
+
+  async function loadAuction(sym, force) {
+    if (sym.startsWith("us") || auctionLoading[sym]) return;
+    const cached = auctionData[sym];
+    const phase = cnPhaseNow();
+    const live = phase === "pre" || phase === "preopen" || phase === "closeauction" || phase === "open";
+    const ttl = live ? 15 * 1000 : 5 * 60 * 1000;
+    if (!force && cached && Date.now() - cached.at < ttl) return;
+    auctionLoading[sym] = true;
+    try {
+      auctionData[sym] = await fetchAuction(sym);
+    } catch {
+      if (!cached) auctionData[sym] = { date: "", openTick: null, closeTick: null, hasTicks: false, at: Date.now(), failed: true };
+    }
+    auctionLoading[sym] = false;
+  }
+
+  function sessionTone(v) {
+    return v > 0 ? "pos-t" : v < 0 ? "neg-t" : "";
+  }
+
+  function signedPctText(p) {
+    if (!Number.isFinite(p)) return "—";
+    return (p > 0 ? "+" : "") + (p * 100).toFixed(2) + "%";
+  }
+
+  function sessionCardsHtml(sym, d) {
+    const ok = d && d.ok;
+    const us = sym.startsWith("us");
+    if (us) {
+      const session = usSessionNow();
+      const pan = sessionPan[sym];
+      const card = (key, title, sub) => {
+        const on = session === key ? " on" : "";
+        let body = "";
+        if (key === "regular") {
+          if (!ok) body = '<b class="na">暂无</b>';
+          else {
+            const t = sessionTone(d.change);
+            const label = session === "before" || session === "closed" || session === "after" ? "上一交易日收盘" : "最新";
+            body = '<b class="' + t + '">' + fmtPrice(sym, d.price) + '</b><span class="' + t + '">' + signed(d.change, 2) + '　' + signedPctText(d.pct) + '</span><small>' + label + '</small><small>' + esc(String(d.time || "").slice(5, 16)) + '</small>';
+          }
+        } else {
+          const has = pan && !pan.none && pan.tag === key;
+          if (!has) {
+            body = '<b class="na">暂无</b><small>' + (session === key ? "接口未返回" + title + "价" : "腾讯只返回当前时段的盘前/盘后价") + '</small>';
+          } else {
+            const t = sessionTone(pan.change);
+            const cur = panIsCurrent(pan, key);
+            body = '<b class="' + t + '">' + fmtPrice(sym, pan.last) + '</b><span class="' + t + '">' + signed(pan.change, 2) + '　' + signedPctText(pan.pct) + '</span><small>' + (cur ? "实时" : "最近一次") + '，较上一收盘</small><small>' + esc(pan.time.slice(5, 16)) + ' 美东</small>';
+          }
+        }
+        return '<div class="sc' + on + '"><div class="sh">' + title + (session === key ? '<i>当前</i>' : '') + '</div>' + body + '</div>';
+      };
+      let note = "当前美东时段：" + usSessionText(session) + "。";
+      if ((session === "before" || session === "after") && !(pan && !pan.none && panIsCurrent(pan, session))) {
+        note += "此标的暂无" + usSessionText(session) + "实时价，不用上一收盘价代替。";
+      }
+      note += "盘前/盘后只有最新价，腾讯没有提供盘前、盘后的分时走势，下面分时图是最近一个交易日的盘中走势。";
+      return '<div class="sess3">' + card("before", "盘前") + card("regular", "盘中") + card("after", "盘后") + '</div><p class="sess-note">' + note + '</p>';
+    }
+    // A 股 / 场内基金
+    const phase = cnPhaseNow();
+    const a = auctionData[sym];
+    const prev = ok && d.prev > 0 ? d.prev : null;
+    const dateText = a && a.date ? fmtDate8(a.date) : "";
+    const today = beijingNow().date;
+    const isToday = a && fmtDate8(a.date) === today;
+    const phaseText = { pre: "开盘集合竞价中（09:15–09:25）", preopen: "已开盘竞价，等待 09:30 连续竞价", open: "连续竞价中", break: "午间休市", closeauction: "收盘集合竞价中（14:57–15:00）", closed: "已收盘或未开盘" }[phase];
+    const line = (title, tick, fallback, fallbackLabel) => {
+      let price = null, tm = "", src = "";
+      if (tick) { price = tick.price; tm = tick.time; src = "成交明细"; }
+      else if (fallback > 0) { price = fallback; src = fallbackLabel; }
+      if (!(price > 0)) {
+        return '<div class="ar"><span>' + title + '</span><b class="na">' + (!a ? "获取中…" : "暂无") + '</b><small></small></div>';
+      }
+      const ch = prev ? price - prev : null;
+      const pc = prev ? price / prev - 1 : null;
+      const t = sessionTone(ch);
+      return '<div class="ar"><span>' + title + '</span><b class="' + t + '">' + fmtPrice(sym, price) + '</b><small class="' + t + '">' + (ch !== null ? signed(ch, priceDigits(sym, price)) + '　' + signedPctText(pc) : "") + '</small><small class="tm">' + esc(dateText) + (tm ? " " + esc(tm) : "") + (src !== "成交明细" ? " " + src : "") + '</small></div>';
+    };
+    let html = '<div class="auction"><div class="ah"><span>集合竞价</span><i>' + phaseText + '</i></div>';
+    if (phase === "pre" || phase === "closeauction") {
+      // 竞价进行中：腾讯行情的买一/卖一是交易所公布的竞价参考价
+      const ref = ok && d.bids && d.bids[0] && d.bids[0].p > 0 ? d.bids[0].p : (ok ? d.price : null);
+      const ch = ref > 0 && prev ? ref - prev : null;
+      const t = sessionTone(ch);
+      html += '<div class="ar live"><span>竞价参考价</span><b class="' + t + '">' + (ref > 0 ? fmtPrice(sym, ref) : "暂无") + '</b><small class="' + t + '">' + (ch !== null ? signed(ch, priceDigits(sym, ref)) + '　' + signedPctText(ref / prev - 1) : "") + '</small><small class="tm">行情时间 ' + esc(ok ? quoteTimeText(sym, d.time).replace("（北京时间）", "") : "—") + '</small></div>';
+    }
+    html += line("开盘集合竞价成交", a && a.openTick, ok ? d.open : null, "今开");
+    html += line("收盘集合竞价成交", a && a.closeTick, null, "");
+    html += '</div>';
+    let note = "开盘集合竞价 09:15–09:25，收盘集合竞价 14:57–15:00。";
+    if (a && a.date && !isToday) note += "以上是最近一个交易日 " + dateText + " 的竞价成交，不是实时竞价。";
+    else if (a && a.date) note += phase === "closed" ? "以上是 " + dateText + " 的竞价成交结果。" : "";
+    if (a && a.failed) note += "成交明细暂时取不到。";
+    note += "竞价过程中的逐笔参考价腾讯没有提供历史记录，只在竞价时段显示当时的参考价。";
+    html += '<p class="sess-note">' + note + '</p>';
+    return html;
+  }
+
+  function orderBookHtml(sym, d) {
+    if (!d || !d.ok) return "";
+    const us = sym.startsWith("us");
+    const bids = d.bids || [], asks = d.asks || [];
+    const hasBid = bids.some((x) => x && x.p > 0), hasAsk = asks.some((x) => x && x.p > 0);
+    if (!hasBid && !hasAsk) return "";
+    const n = us ? 1 : 5;
+    const prev = d.prev;
+    const row = (side, i) => {
+      const x = (side === "b" ? bids : asks)[i];
+      const name = (side === "b" ? "买" : "卖") + (us ? "一" : ["一", "二", "三", "四", "五"][i]);
+      if (!x || !(x.p > 0)) return '<div class="ob-r"><span>' + name + '</span><b>—</b><em>—</em></div>';
+      const t = prev > 0 ? sessionTone(x.p - prev) : "";
+      return '<div class="ob-r"><span>' + name + '</span><b class="' + t + '">' + fmtPrice(sym, x.p) + '</b><em>' + (x.v > 0 ? Math.round(x.v).toLocaleString("zh-CN") : "—") + '</em></div>';
+    };
+    let left = "", right = "";
+    if (us) { left += row("b", 0); right += row("a", 0); }
+    else {
+      for (let i = 0; i < 5; i++) left += row("b", i);
+      for (let i = 0; i < 5; i++) right += row("a", i);
+    }
+    const phase = us ? "" : cnPhaseNow();
+    const title = us ? "买卖盘口（买一 / 卖一）" : (phase === "pre" || phase === "closeauction") ? "竞价盘口（五档）" : "买卖五档";
+    const bookNote = us && (usSessionNow() === "before" || usSessionNow() === "after") ? '<div class="ob-f"><span>这是上面行情时间的买卖价，不是盘前/盘后盘口</span></div>' : '';
+    return '<div class="ob"><div class="ah"><span>' + title + '</span><i>' + esc(quoteTimeText(sym, d.time)) + '</i></div><div class="ob-g"><div>' + left + '</div><div>' + right + '</div></div>' +
+      (us ? bookNote : '<div class="ob-f"><span>单位：手</span></div>') + '</div>';
+  }
+
   function renderDetail() {
     if (!detailSym || $("detail").hidden) return;
     const item = findItem(detailSym);
@@ -3072,9 +3370,24 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
     const toneCls = cls === "pos" ? "pos-t" : cls === "neg" ? "neg-t" : "";
     const us = sym.startsWith("us");
     const dg = priceDigits(sym, ok ? d.price : NaN);
-    let html = '<div class="dt-price"><span class="p ' + toneCls + '">' + (ok ? fmtPrice(sym, d.price) : "—") + '</span>' +
-      '<span class="c ' + toneCls + '">' + (ok ? signed(d.change, dg) : "—") + '</span>' +
-      '<span class="c ' + toneCls + '">' + (ok ? pct(d.pct) : "—") + '</span></div>';
+    const sess = us ? usSessionNow() : "";
+    const pan = us ? sessionPan[sym] : null;
+    const usePan = us && (sess === "before" || sess === "after") && panIsCurrent(pan, sess);
+    let html;
+    if (usePan) {
+      const pc = tonePct(pan.pct);
+      const pt = pc === "pos" ? "pos-t" : pc === "neg" ? "neg-t" : "";
+      html = '<div class="dt-price"><span class="p ' + pt + '">' + fmtPrice(sym, pan.last) + '</span>' +
+        '<span class="c ' + pt + '">' + signed(pan.change, 2) + '</span>' +
+        '<span class="c ' + pt + '">' + pct(pan.pct) + '</span><span class="sess-tag">' + panTagText(sess) + '</span></div>';
+    } else if (us && (sess === "before" || sess === "after")) {
+      html = '<div class="dt-price"><span class="p">' + usSessionText(sess) + '暂无</span></div>' +
+        (ok ? '<p class="dt-note">下面按时段列出。上一交易日收盘 ' + fmtPrice(sym, d.price) + '（' + pct(d.pct) + '）。</p>' : '');
+    } else {
+      html = '<div class="dt-price"><span class="p ' + toneCls + '">' + (ok ? fmtPrice(sym, d.price) : "—") + '</span>' +
+        '<span class="c ' + toneCls + '">' + (ok ? signed(d.change, dg) : "—") + '</span>' +
+        '<span class="c ' + toneCls + '">' + (ok ? pct(d.pct) : "—") + '</span>' + (us && sess === "regular" ? '' : '') + '</div>';
+    }
     if (d && !d.ok) html += '<p class="dt-note">暂时取不到行情，点右上角「刷新」重试。</p>';
     else if (d && d.stale) html += '<p class="dt-note">刷新失败，下面是上次取到的行情。</p>';
     const cell = (k, v, c) => '<div><span>' + k + '</span><b class="' + (c || "") + '">' + v + '</b></div>';
@@ -3087,6 +3400,8 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
       cell("成交量", ok ? bigNumber(d.volume, us ? "股" : "手") : "—") +
       cell("成交额", ok ? bigNumber(d.amount, us ? "美元" : "元") : "—") +
       '</div>';
+    html += sessionCardsHtml(sym, d);
+    html += orderBookHtml(sym, d);
     const modes = [["minute", "分时"], ["day", "日K"], ["week", "周K"], ["month", "月K"]];
     html += '<div class="dt-tabs">' + modes.map(([m, t]) => '<button type="button" data-dtmode="' + m + '"' + (detailMode === m ? ' class="sel"' : "") + '>' + t + '</button>').join("") + '</div>';
     let legend = "";
@@ -3106,7 +3421,7 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
       }
     }
     if (legend) html += '<div class="dt-legend"><span>' + esc(legend) + '</span></div>';
-    html += '<p class="dt-note">来源：腾讯行情（qt.gtimg.cn）' + (detailMode === "minute" ? "，分时来自腾讯分时接口" : "，K 线来自腾讯 K 线接口") + '。<br>数据时间 ' + (ok ? esc(quoteTimeText(sym, d.time)) : "—") + (detailLoading ? " · 正在更新…" : "") + '</p>';
+    html += '<p class="dt-note">来源：腾讯行情（qt.gtimg.cn）' + (detailMode === "minute" ? "，分时来自腾讯分时接口" : "，K 线来自腾讯 K 线接口") + (us ? "，盘前/盘后价来自腾讯美股分时接口" : "，集合竞价成交来自腾讯成交明细") + '。<br>数据时间 ' + (ok ? esc(quoteTimeText(sym, d.time)) : "—") + (detailLoading ? " · 正在更新…" : "") + '</p>';
     html += '<button type="button" class="dt-del" id="dtDelete">从行情中删除</button>';
     $("dtBody").innerHTML = html;
   }
@@ -3130,6 +3445,7 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
       const old = marketData[sym];
       marketData[sym] = old && old.ok ? { ...old, stale: true } : { ok: false };
     }
+    if (!sym.startsWith("us")) await loadAuction(sym, force);
     if (detailMode !== "minute") await loadDetailK(force);
     detailLoading = false;
     renderDetail();
@@ -3353,11 +3669,18 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
       if (button) openEditor(button.dataset.id);
     });
     document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) refreshQuotes();
+      if (document.hidden) return;
+      refreshQuotes();
+      if (detailSym) loadDetail(true);
+      else if (tab === "market") loadMarket(true);
     });
     setInterval(() => {
       if (!document.hidden) refreshQuotes();
     }, 20000);
+    // 行情列表在页面可见时每 30 秒自动更新（含盘前/盘后价）
+    setInterval(() => {
+      if (!document.hidden && tab === "market" && !detailSym) loadMarket(true);
+    }, 30000);
   }
 
   function hideSplash() {
